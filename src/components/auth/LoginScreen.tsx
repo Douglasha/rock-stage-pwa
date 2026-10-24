@@ -136,9 +136,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-screen bg-black text-white flex flex-col items-center justify-center p-4 selection:bg-yellow-500 selection:text-black">
+    <div className="h-screen w-full bg-black text-white flex flex-col items-center justify-center p-4 overflow-y-auto selection:bg-yellow-500 selection:text-black">
       {/* Card Principal */}
-      <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
         {/* Cabeçalho */}
         <div className="p-6 text-center border-b border-zinc-800/80 bg-zinc-900/30 relative">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-yellow-400/10 border border-yellow-500/30 text-yellow-400 mb-3 shadow-lg shadow-yellow-500/10">

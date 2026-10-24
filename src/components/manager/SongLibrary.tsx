@@ -123,85 +123,95 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
 
   return (
     <div className="space-y-4">
-      {/* Barra de Ações: Busca, Filtros e Botão Adicionar */}
-      <div className="flex flex-col sm:flex-row gap-2.5 justify-between items-stretch sm:items-center">
-        <div className="flex flex-1 gap-2">
-          {/* Campo de Busca */}
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Buscar por título ou artista..."
-              className="w-full pl-9 pr-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-yellow-400"
-            />
+      {/* Barra de Ações Fixa no Topo ao Rolar */}
+      <div className="sticky top-0 z-10 bg-black/95 backdrop-blur-md pb-3 pt-1 border-b border-zinc-900 space-y-3">
+        <div className="flex flex-col sm:flex-row gap-2.5 justify-between items-stretch sm:items-center">
+          <div className="flex flex-1 gap-2">
+            {/* Campo de Busca */}
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Buscar por título ou artista..."
+                className="w-full pl-9 pr-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-yellow-400"
+              />
+            </div>
+
+            {/* Filtro de Tom */}
+            <select
+              value={filterKey}
+              onChange={(e) => setFilterKey(e.target.value)}
+              className="px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-xs font-bold text-yellow-400 focus:outline-none focus:border-yellow-400"
+            >
+              <option value="all">Todos os Tons</option>
+              {availableKeys.map((k) => (
+                <option key={k} value={k}>
+                  Tom {k}
+                </option>
+              ))}
+            </select>
           </div>
 
-          {/* Filtro de Tom */}
-          <select
-            value={filterKey}
-            onChange={(e) => setFilterKey(e.target.value)}
-            className="px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-xs font-bold text-yellow-400 focus:outline-none focus:border-yellow-400"
-          >
-            <option value="all">Todos os Tons</option>
-            {availableKeys.map((k) => (
-              <option key={k} value={k}>
-                Tom {k}
-              </option>
-            ))}
-          </select>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Input oculto para carregar JSON de backup */}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json"
+              onChange={handleImportFile}
+              className="hidden"
+            />
+
+            <button
+              type="button"
+              onClick={handleExportBackup}
+              title="Exportar arquivo JSON com todas as músicas e cifras para backup"
+              className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold text-xs rounded-lg transition"
+            >
+              <Download className="w-3.5 h-3.5 text-yellow-400" />
+              <span className="hidden sm:inline">Exportar Backup</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              title="Restaurar músicas a partir de um arquivo de backup JSON"
+              className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold text-xs rounded-lg transition"
+            >
+              <Upload className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="hidden sm:inline">Importar Backup</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSyncCloud}
+              disabled={isSyncing}
+              title="Sincronizar todas as músicas locais com a nuvem (Supabase) para que apareçam para todos os integrantes"
+              className="flex items-center gap-1.5 px-3 py-2 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700/80 text-emerald-300 font-bold text-xs rounded-lg transition disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
+              <span>{isSyncing ? 'Sincronizando...' : 'Sincronizar Nuvem'}</span>
+            </button>
+
+            {/* Botão Nova Música */}
+            <button
+              onClick={handleCreateSong}
+              className="flex items-center justify-center gap-1.5 px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider text-xs rounded-lg shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Nova Música</span>
+            </button>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {/* Input oculto para carregar JSON de backup */}
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json"
-            onChange={handleImportFile}
-            className="hidden"
-          />
-
-          <button
-            type="button"
-            onClick={handleExportBackup}
-            title="Exportar arquivo JSON com todas as músicas e cifras para backup"
-            className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold text-xs rounded-lg transition"
-          >
-            <Download className="w-3.5 h-3.5 text-yellow-400" />
-            <span className="hidden sm:inline">Exportar Backup</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            title="Restaurar músicas a partir de um arquivo de backup JSON"
-            className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold text-xs rounded-lg transition"
-          >
-            <Upload className="w-3.5 h-3.5 text-cyan-400" />
-            <span className="hidden sm:inline">Importar Backup</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSyncCloud}
-            disabled={isSyncing}
-            title="Sincronizar todas as músicas locais com a nuvem (Supabase) para que apareçam para todos os integrantes"
-            className="flex items-center gap-1.5 px-3 py-2 bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-700/80 text-emerald-300 font-bold text-xs rounded-lg transition disabled:opacity-50"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin' : ''}`} />
-            <span>{isSyncing ? 'Sincronizando...' : 'Sincronizar Nuvem'}</span>
-          </button>
-
-          {/* Botão Nova Música */}
-          <button
-            onClick={handleCreateSong}
-            className="flex items-center justify-center gap-1.5 px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider text-xs rounded-lg shadow-lg shadow-yellow-500/20 active:scale-95 transition"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Nova Música</span>
-          </button>
+        {/* Contador de Músicas */}
+        <div className="flex items-center justify-between text-xs text-zinc-400 font-mono px-1">
+          <span>Repertório total: <strong className="text-yellow-400 font-bold">{songs.length}</strong> músicas cadastradas</span>
+          {filteredSongs.length !== songs.length && (
+            <span>Filtradas: <strong className="text-white">{filteredSongs.length}</strong></span>
+          )}
         </div>
       </div>
 
@@ -212,14 +222,6 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
           <span>{syncMessage}</span>
         </div>
       )}
-
-      {/* Contador de Músicas */}
-      <div className="flex items-center justify-between text-xs text-zinc-400 font-mono px-1">
-        <span>Repertório total: <strong className="text-yellow-400 font-bold">{songs.length}</strong> músicas cadastradas</span>
-        {filteredSongs.length !== songs.length && (
-          <span>Filtradas: <strong className="text-white">{filteredSongs.length}</strong></span>
-        )}
-      </div>
 
       {/* Lista de Músicas */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">

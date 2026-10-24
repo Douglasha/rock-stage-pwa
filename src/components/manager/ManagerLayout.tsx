@@ -45,9 +45,9 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-screen bg-black text-white flex flex-col selection:bg-yellow-500 selection:text-black">
+    <div className="h-screen w-full bg-black text-white flex flex-col overflow-hidden selection:bg-yellow-500 selection:text-black">
       {/* Top Header */}
-      <header className="bg-zinc-950 border-b border-zinc-800 px-4 py-3 select-none">
+      <header className="bg-zinc-950 border-b border-zinc-800 px-4 py-3 select-none flex-shrink-0">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Logo e Nome da Banda */}
           <div className="flex items-center gap-2.5">
@@ -100,8 +100,8 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
       </header>
 
       {/* Abas de Navegação */}
-      <div className="bg-zinc-950/70 border-b border-zinc-800/80 px-4">
-        <div className="max-w-6xl mx-auto flex gap-4 text-xs font-bold uppercase tracking-wider">
+      <div className="bg-zinc-950/70 border-b border-zinc-800/80 px-4 flex-shrink-0 overflow-x-auto">
+        <div className="max-w-6xl mx-auto flex gap-4 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
           <button
             onClick={() => setActiveTab('setlists')}
             className={`flex items-center gap-2 py-3 border-b-2 transition ${
@@ -143,11 +143,13 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
         </div>
       </div>
 
-      {/* Área de Conteúdo */}
-      <main className="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
-        {activeTab === 'setlists' && <SetlistManager onEnterStage={onEnterStage} />}
-        {activeTab === 'songs' && <SongLibrary onPlayStandaloneSong={onPlayStandaloneSong} />}
-        {activeTab === 'users' && <UserManagement currentAdminId={currentProfile?.id || ''} />}
+      {/* Área de Conteúdo com Barra de Rolagem Vertical */}
+      <main className="flex-1 overflow-y-auto w-full">
+        <div className="max-w-6xl w-full mx-auto p-4 md:p-6 pb-16">
+          {activeTab === 'setlists' && <SetlistManager onEnterStage={onEnterStage} />}
+          {activeTab === 'songs' && <SongLibrary onPlayStandaloneSong={onPlayStandaloneSong} />}
+          {activeTab === 'users' && <UserManagement currentAdminId={currentProfile?.id || ''} />}
+        </div>
       </main>
     </div>
   );

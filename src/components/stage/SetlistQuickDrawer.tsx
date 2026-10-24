@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Play, Music, Search, ArrowLeft, Sparkles } from 'lucide-react';
+import { X, Play, Music, Search, ArrowLeft, Sparkles, Library, ListMusic } from 'lucide-react';
 import { db } from '../../db/database';
 import type { ActiveStageSong, Song } from '../../types';
 
@@ -27,26 +27,29 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
   onRestoreOriginalSetlist
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
+  const [drawerTab, setDrawerTab] = useState<'setlist' | 'library'>('setlist');
   const [librarySongs, setLibrarySongs] = useState<Song[]>([]);
 
   // Carrega todas as músicas da biblioteca local Dexie quando o drawer abre
   useEffect(() => {
     if (isOpen) {
       setSearchTerm('');
+      setDrawerTab(isStandalone ? 'library' : 'setlist');
       db.songs.orderBy('title').toArray().then(setLibrarySongs).catch(console.error);
     }
-  }, [isOpen]);
+  }, [isOpen, isStandalone]);
 
   if (!isOpen) return null;
 
   const normalizedSearch = searchTerm.trim().toLowerCase();
+  const showLibraryView = drawerTab === 'library' || normalizedSearch.length > 0;
   const searchResults = normalizedSearch
     ? librarySongs.filter(
         (s) =>
           s.title.toLowerCase().includes(normalizedSearch) ||
           s.artist.toLowerCase().includes(normalizedSearch)
       )
-    : [];
+    : librarySongs;
 
   return (
     <div className="fixed inset-0 z-50 flex">
@@ -59,7 +62,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
       {/* Painel lateral */}
       <div className="relative w-full max-w-md bg-black border-r border-zinc-800 text-white flex flex-col h-full z-10 shadow-2xl">
         {/* Topo do drawer */}
-        <div className="p-4 border-b border-zinc-800 space-y-3">
+        <div className="p-4 border-b border-zinc-800 space-y-3 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 min-w-0">
               <Music className="w-5 h-5 text-yellow-400 flex-shrink-0" />
@@ -90,12 +93,43 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
             </button>
           )}
 
+          {/* Abas de alternância rápida: Repertório do Show vs Biblioteca Completa */}
+          <div className="grid grid-cols-2 gap-1.5 p-1 bg-zinc-900 rounded-lg border border-zinc-800">
+            <button
+              type="button"
+              onClick={() => {
+                setDrawerTab('setlist');
+                setSearchTerm('');
+              }}
+              className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-bold uppercase tracking-wide transition ${
+                !showLibraryView
+                  ? 'bg-yellow-400 text-black font-black shadow'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              <ListMusic className="w-3.5 h-3.5" />
+              <span>Setlist ({songs.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setDrawerTab('library')}
+              className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-bold uppercase tracking-wide transition ${
+                showLibraryView
+                  ? 'bg-yellow-400 text-black font-black shadow'
+                  : 'text-zinc-400 hover:text-white'
+              }`}
+            >
+              <Library className="w-3.5 h-3.5" />
+              <span>Biblioteca ({librarySongs.length})</span>
+            </button>
+          </div>
+
           {/* Campo de busca na biblioteca */}
           <div className="relative">
             <Search className="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
-              placeholder="Buscar música fora do repertório..."
+              placeholder="Buscar qualquer música na biblioteca..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg pl-9 pr-8 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-yellow-400 font-sans"
@@ -111,9 +145,9 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
           </div>
         </div>
 
-        {/* Corpo: Resultados da busca ou Repertório Atual */}
+        {/* Corpo: Biblioteca Completa ou Repertório Atual */}
         <div className="flex-1 overflow-y-auto p-3 space-y-2">
-          {normalizedSearch ? (
+          {showLibraryView ? (
             <>
               <div className="flex items-center justify-between px-1 py-1 text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
                 <span>Biblioteca ({searchResults.length})</span>
@@ -166,12 +200,6 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
             </>
           ) : (
             <>
-              {isStandalone && (
-                <div className="p-2.5 bg-yellow-500/10 border border-yellow-500/30 rounded-lg text-xs text-yellow-300 font-mono mb-2">
-                  ⚡ Você está em modo <strong>Música Avulsa</strong>. Use a busca acima para tocar qualquer outra música ou clique no botão acima para voltar ao show.
-                </div>
-              )}
-
               {songs.map((item, index) => {
                 const isCurrent = index === currentIndex;
 
@@ -237,9 +265,9 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
         </div>
 
         {/* Rodapé informativo */}
-        <div className="p-3 border-t border-zinc-800 text-center text-xs text-zinc-500 font-mono">
-          {normalizedSearch
-            ? `${searchResults.length} música(s) encontrada(s)`
+        <div className="p-3 border-t border-zinc-800 text-center text-xs text-zinc-500 font-mono flex-shrink-0">
+          {showLibraryView
+            ? `${searchResults.length} música(s) na biblioteca`
             : `Total de ${songs.length} música(s) programada(s)`}
         </div>
       </div>
