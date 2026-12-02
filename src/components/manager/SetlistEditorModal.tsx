@@ -4,12 +4,29 @@ import {
   Save,
   ListMusic,
   Plus,
-  ArrowUp,
-  ArrowDown,
+  GripVertical,
   Trash2,
   Clock,
   ListPlus
 } from 'lucide-react';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy
+} from '@dnd-kit/sortable';
+import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
+import { CSS } from '@dnd-kit/utilities';
 import {
   getAllSongs,
   createSetlist,
@@ -28,6 +45,7 @@ interface SetlistEditorModalProps {
 }
 
 interface SetlistItemDraft {
+  uid: string;
   song_id: string;
   song: Song;
   position: number;
@@ -37,6 +55,138 @@ interface SetlistItemDraft {
 }
 
 const SET_BLOCKS = ['Abertura', 'Set 1', 'Set 2', 'Set 3', 'Bis', 'Encore'];
+
+const createDraftUid = () =>
+  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+interface SortableSetlistRowProps {
+  item: SetlistItemDraft;
+  index: number;
+  onUpdateItem: (
+    uid: string,
+    field: 'set_block' | 'override_key' | 'specific_note',
+    value: string
+  ) => void;
+  onRemove: (uid: string) => void;
+}
+
+const SortableSetlistRow: React.FC<SortableSetlistRowProps> = ({
+  item,
+  index,
+  onUpdateItem,
+  onRemove
+}) => {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging
+  } = useSortable({ id: item.uid });
+
+  const style: React.CSSProperties = {
+    transform: CSS.Translate.toString(transform),
+    transition
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`border p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors ${
+        isDragging
+          ? 'relative z-20 bg-zinc-900 border-yellow-400 shadow-2xl shadow-yellow-500/20 ring-1 ring-yellow-400/50'
+          : 'bg-zinc-900/90 border-zinc-800 hover:border-zinc-700'
+      }`}
+    >
+      {/* Alça de Arraste, Posição e Identificação */}
+      <div className="flex items-center gap-2.5 min-w-0">
+        <button
+          type="button"
+          ref={setActivatorNodeRef}
+          {...attributes}
+          {...listeners}
+          className={`p-2 -ml-1 rounded-lg flex-shrink-0 touch-none select-none cursor-grab active:cursor-grabbing transition ${
+            isDragging
+              ? 'text-yellow-400 bg-zinc-800'
+              : 'text-zinc-500 hover:text-yellow-400 hover:bg-zinc-800/80'
+          }`}
+          title="Arrastar para reordenar"
+          aria-label={`Arrastar ${item.song.title} para reordenar`}
+        >
+          <GripVertical className="w-5 h-5" />
+        </button>
+
+        <span
+          className={`font-mono text-sm font-bold w-6 text-center flex-shrink-0 ${
+            isDragging ? 'text-yellow-400' : 'text-zinc-500'
+          }`}
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
+
+        <div className="min-w-0">
+          <h4 className="font-bold text-sm text-white truncate">
+            {item.song.title}
+          </h4>
+          <p className="text-xs text-zinc-400 truncate">
+            {item.song.artist} • Tom original: {item.song.key}
+          </p>
+        </div>
+      </div>
+
+      {/* Configurações específicas da faixa no show */}
+      <div className="flex flex-wrap items-center gap-2">
+        {/* Bloco */}
+        <select
+          value={item.set_block}
+          onChange={(e) => onUpdateItem(item.uid, 'set_block', e.target.value)}
+          className="px-2.5 py-1.5 rounded bg-black border border-zinc-700 text-xs text-yellow-400 font-bold focus:outline-none focus:border-yellow-400"
+        >
+          {SET_BLOCKS.map((b) => (
+            <option key={b} value={b}>
+              {b}
+            </option>
+          ))}
+        </select>
+
+        {/* Override Key */}
+        <input
+          type="text"
+          value={item.override_key}
+          onChange={(e) => onUpdateItem(item.uid, 'override_key', e.target.value)}
+          placeholder="Tom (+/-)"
+          className="w-16 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-yellow-300 font-mono text-center focus:outline-none focus:border-yellow-400"
+          title="Tom específico para este show (deixe em branco para tom original)"
+        />
+
+        {/* Specific Note (Cue) */}
+        <input
+          type="text"
+          value={item.specific_note}
+          onChange={(e) => onUpdateItem(item.uid, 'specific_note', e.target.value)}
+          placeholder="Nota de transição..."
+          className="flex-1 sm:w-44 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-yellow-400"
+          title="Indicação para o palco (ex: sem intervalo, virada de bateria)"
+        />
+
+        {/* Remover */}
+        <button
+          type="button"
+          onClick={() => onRemove(item.uid)}
+          className="p-1.5 text-zinc-500 hover:text-red-400 rounded transition"
+          title="Remover do setlist"
+        >
+          <Trash2 className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+};
 
 export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
   isOpen,
@@ -51,6 +201,17 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
   const [allSongs, setAllSongs] = useState<Song[]>([]);
   const [selectedSongToAdd, setSelectedSongToAdd] = useState<string>('');
   const [isPickerOpen, setIsPickerOpen] = useState(false);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 4
+      }
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates
+    })
+  );
 
   useEffect(() => {
     const loadAll = async () => {
@@ -68,6 +229,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
         const fullItems = await getSetlistFullData(setlistToEdit.id);
         setItems(
           fullItems.map((fi, idx) => ({
+            uid: fi.item.id || createDraftUid(),
             song_id: fi.song.id,
             song: fi.song,
             position: idx + 1,
@@ -103,6 +265,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
     setItems((prev) => [
       ...prev,
       {
+        uid: createDraftUid(),
         song_id: song.id,
         song,
         position: prev.length + 1,
@@ -119,6 +282,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
       const newItems: SetlistItemDraft[] = selectedSongs.map((song) => {
         currentPos += 1;
         return {
+          uid: createDraftUid(),
           song_id: song.id,
           song,
           position: currentPos,
@@ -131,40 +295,35 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
     });
   };
 
-  const handleMoveUp = (index: number) => {
-    if (index === 0) return;
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
     setItems((prev) => {
-      const copy = [...prev];
-      const temp = copy[index - 1];
-      copy[index - 1] = copy[index];
-      copy[index] = temp;
-      return copy.map((it, idx) => ({ ...it, position: idx + 1 }));
+      const oldIndex = prev.findIndex((it) => it.uid === active.id);
+      const newIndex = prev.findIndex((it) => it.uid === over.id);
+      if (oldIndex === -1 || newIndex === -1) return prev;
+      return arrayMove(prev, oldIndex, newIndex).map((it, idx) => ({
+        ...it,
+        position: idx + 1
+      }));
     });
   };
 
-  const handleMoveDown = (index: number) => {
-    if (index === items.length - 1) return;
-    setItems((prev) => {
-      const copy = [...prev];
-      const temp = copy[index + 1];
-      copy[index + 1] = copy[index];
-      copy[index] = temp;
-      return copy.map((it, idx) => ({ ...it, position: idx + 1 }));
-    });
-  };
-
-  const handleRemove = (index: number) => {
+  const handleRemove = (uid: string) => {
     setItems((prev) =>
-      prev.filter((_, i) => i !== index).map((it, idx) => ({ ...it, position: idx + 1 }))
+      prev.filter((it) => it.uid !== uid).map((it, idx) => ({ ...it, position: idx + 1 }))
     );
   };
 
-  const handleUpdateItem = (index: number, field: keyof SetlistItemDraft, value: string) => {
-    setItems((prev) => {
-      const copy = [...prev];
-      copy[index] = { ...copy[index], [field]: value };
-      return copy;
-    });
+  const handleUpdateItem = (
+    uid: string,
+    field: 'set_block' | 'override_key' | 'specific_note',
+    value: string
+  ) => {
+    setItems((prev) =>
+      prev.map((it) => (it.uid === uid ? { ...it, [field]: value } : it))
+    );
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -321,6 +480,13 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
 
           {/* Lista de Músicas Ordenadas do Setlist */}
           <div className="space-y-2">
+            {items.length > 1 && (
+              <p className="text-[11px] text-zinc-500 flex items-center gap-1.5 px-1">
+                <GripVertical className="w-3.5 h-3.5 text-zinc-400" />
+                Arraste pelo ícone à esquerda para mudar a ordem das músicas.
+              </p>
+            )}
+
             {items.length === 0 ? (
               <div className="py-12 px-4 text-center text-zinc-400 font-mono text-sm border border-dashed border-zinc-800 rounded-xl flex flex-col items-center justify-center gap-3">
                 <p>Nenhuma música neste repertório ainda.</p>
@@ -334,96 +500,29 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
                 </button>
               </div>
             ) : (
-              items.map((it, index) => (
-                <div
-                  key={`${it.song_id}-${index}`}
-                  className="bg-zinc-900/90 border border-zinc-800 p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3"
+              <DndContext
+                sensors={sensors}
+                collisionDetection={closestCenter}
+                modifiers={[restrictToVerticalAxis]}
+                onDragEnd={handleDragEnd}
+              >
+                <SortableContext
+                  items={items.map((it) => it.uid)}
+                  strategy={verticalListSortingStrategy}
                 >
-                  {/* Posição e Identificação */}
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono text-sm font-bold w-6 text-zinc-500 text-center flex-shrink-0">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-
-                    {/* Botões Subir / Descer */}
-                    <div className="flex flex-col gap-0.5 flex-shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => handleMoveUp(index)}
-                        disabled={index === 0}
-                        className="p-1 rounded bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed"
-                        title="Subir na ordem"
-                      >
-                        <ArrowUp className="w-3 h-3 text-white" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleMoveDown(index)}
-                        disabled={index === items.length - 1}
-                        className="p-1 rounded bg-zinc-800 hover:bg-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed"
-                        title="Descer na ordem"
-                      >
-                        <ArrowDown className="w-3 h-3 text-white" />
-                      </button>
-                    </div>
-
-                    <div className="min-w-0">
-                      <h4 className="font-bold text-sm text-white truncate">
-                        {it.song.title}
-                      </h4>
-                      <p className="text-xs text-zinc-400 truncate">
-                        {it.song.artist} • Tom original: {it.song.key}
-                      </p>
-                    </div>
+                  <div className="space-y-2">
+                    {items.map((it, index) => (
+                      <SortableSetlistRow
+                        key={it.uid}
+                        item={it}
+                        index={index}
+                        onUpdateItem={handleUpdateItem}
+                        onRemove={handleRemove}
+                      />
+                    ))}
                   </div>
-
-                  {/* Configurações específicas da faixa no show */}
-                  <div className="flex flex-wrap items-center gap-2">
-                    {/* Bloco */}
-                    <select
-                      value={it.set_block}
-                      onChange={(e) => handleUpdateItem(index, 'set_block', e.target.value)}
-                      className="px-2.5 py-1.5 rounded bg-black border border-zinc-700 text-xs text-yellow-400 font-bold focus:outline-none focus:border-yellow-400"
-                    >
-                      {SET_BLOCKS.map((b) => (
-                        <option key={b} value={b}>
-                          {b}
-                        </option>
-                      ))}
-                    </select>
-
-                    {/* Override Key */}
-                    <input
-                      type="text"
-                      value={it.override_key}
-                      onChange={(e) => handleUpdateItem(index, 'override_key', e.target.value)}
-                      placeholder="Tom (+/-)"
-                      className="w-16 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-yellow-300 font-mono text-center focus:outline-none focus:border-yellow-400"
-                      title="Tom específico para este show (deixe em branco para tom original)"
-                    />
-
-                    {/* Specific Note (Cue) */}
-                    <input
-                      type="text"
-                      value={it.specific_note}
-                      onChange={(e) => handleUpdateItem(index, 'specific_note', e.target.value)}
-                      placeholder="Nota de transição..."
-                      className="flex-1 sm:w-44 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-yellow-400"
-                      title="Indicação para o palco (ex: sem intervalo, virada de bateria)"
-                    />
-
-                    {/* Remover */}
-                    <button
-                      type="button"
-                      onClick={() => handleRemove(index)}
-                      className="p-1.5 text-zinc-500 hover:text-red-400 rounded transition"
-                      title="Remover do setlist"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              ))
+                </SortableContext>
+              </DndContext>
             )}
           </div>
 
