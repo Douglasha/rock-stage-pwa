@@ -9,7 +9,12 @@ import type {
   ActiveStageSong,
   MemberProfile,
   UserStatus,
-  UserRole
+  UserRole,
+  Rehearsal,
+  RehearsalItem,
+  SongRehearsalMeta,
+  SongMemberProgress,
+  RehearsalSongFull
 } from '../types';
 
 export class StageDatabase extends Dexie {
@@ -19,6 +24,10 @@ export class StageDatabase extends Dexie {
   setlist_items!: Table<SetlistItem, string>;
   song_notes!: Table<SongNote, string>;
   profiles!: Table<MemberProfile, string>;
+  rehearsals!: Table<Rehearsal, string>;
+  rehearsal_items!: Table<RehearsalItem, string>;
+  song_rehearsal_meta!: Table<SongRehearsalMeta, string>;
+  song_member_progress!: Table<SongMemberProgress, string>;
 
   constructor() {
     super('RockStageDB');
@@ -29,6 +38,18 @@ export class StageDatabase extends Dexie {
       setlist_items: 'id, setlist_id, song_id, position, set_block',
       song_notes: 'id, song_id, instrument',
       profiles: 'id, band_id, email, instrument, role, status'
+    });
+    this.version(4).stores({
+      bands: 'id, name',
+      songs: 'id, band_id, title, artist, key, bpm',
+      setlists: 'id, band_id, is_active',
+      setlist_items: 'id, setlist_id, song_id, position, set_block',
+      song_notes: 'id, song_id, instrument',
+      profiles: 'id, band_id, email, instrument, role, status',
+      rehearsals: 'id, band_id, is_active, rehearsal_date',
+      rehearsal_items: 'id, rehearsal_id, song_id, position',
+      song_rehearsal_meta: 'song_id, rehearsal_status',
+      song_member_progress: 'id, song_id, user_id, instrument'
     });
   }
 }
@@ -147,6 +168,35 @@ export async function uploadAllLocalDataToSupabase(): Promise<{
       if (notesErr) console.warn('Aviso ao enviar notas para o Supabase:', notesErr);
     }
 
+    // 6. Envia dados do módulo Ensaio (ignora silenciosamente se migration ainda não foi aplicada)
+    try {
+      const localRehearsals = await db.rehearsals.toArray();
+      if (localRehearsals.length > 0) {
+        await supabase.from('rehearsals').upsert(localRehearsals);
+      }
+      const validSongIdsForRehearsal = new Set(sanitizedSongs.map((s) => s.id));
+      const localRehearsalItems = (await db.rehearsal_items.toArray()).filter((it) =>
+        validSongIdsForRehearsal.has(it.song_id)
+      );
+      if (localRehearsalItems.length > 0) {
+        await supabase.from('rehearsal_items').upsert(localRehearsalItems);
+      }
+      const localMeta = (await db.song_rehearsal_meta.toArray()).filter((m) =>
+        validSongIdsForRehearsal.has(m.song_id)
+      );
+      if (localMeta.length > 0) {
+        await supabase.from('song_rehearsal_meta').upsert(localMeta);
+      }
+      const localProgress = (await db.song_member_progress.toArray()).filter((p) =>
+        validSongIdsForRehearsal.has(p.song_id)
+      );
+      if (localProgress.length > 0) {
+        await supabase.from('song_member_progress').upsert(localProgress);
+      }
+    } catch (rehearsalErr) {
+      console.warn('Aviso ao enviar dados de ensaio para o Supabase:', rehearsalErr);
+    }
+
     return {
       success: true,
       songsCount: sanitizedSongs.length,
@@ -210,8 +260,55 @@ export async function syncFromSupabase(): Promise<void> {
         for (const p of profilesRes.data) await db.profiles.put(p);
       }
     });
+
+    // 4. Sincroniza tabelas do módulo Ensaio (sem impactar fluxo principal caso migration ainda não exista)
+    await syncRehearsalFromSupabase();
   } catch (err) {
     console.warn('Erro ao sincronizar com o Supabase:', err);
+  }
+}
+
+export async function syncRehearsalFromSupabase(): Promise<{ cloudReady: boolean }> {
+  if (!isSupabaseConfigured || !supabase) return { cloudReady: false };
+  try {
+    const [rehearsalsRes, rItemsRes, metaRes, progressRes] = await Promise.all([
+      supabase.from('rehearsals').select('*').order('created_at', { ascending: false }),
+      supabase.from('rehearsal_items').select('*').order('position'),
+      supabase.from('song_rehearsal_meta').select('*'),
+      supabase.from('song_member_progress').select('*')
+    ]);
+
+    if (
+      rehearsalsRes.error?.code === '42P01' ||
+      rehearsalsRes.error?.message?.includes('does not exist') ||
+      rehearsalsRes.error?.message?.includes('schema cache')
+    ) {
+      return { cloudReady: false };
+    }
+
+    await db.transaction(
+      'rw',
+      [db.rehearsals, db.rehearsal_items, db.song_rehearsal_meta, db.song_member_progress],
+      async () => {
+        if (!rehearsalsRes.error && rehearsalsRes.data) {
+          for (const r of rehearsalsRes.data) await db.rehearsals.put(r);
+        }
+        if (!rItemsRes.error && rItemsRes.data) {
+          for (const it of rItemsRes.data) await db.rehearsal_items.put(it);
+        }
+        if (!metaRes.error && metaRes.data) {
+          for (const m of metaRes.data) await db.song_rehearsal_meta.put(m);
+        }
+        if (!progressRes.error && progressRes.data) {
+          for (const p of progressRes.data) await db.song_member_progress.put(p);
+        }
+      }
+    );
+
+    return { cloudReady: !rehearsalsRes.error };
+  } catch (err) {
+    console.warn('Aviso ao sincronizar módulo Ensaio:', err);
+    return { cloudReady: false };
   }
 }
 
@@ -381,11 +478,18 @@ export async function saveSong(
 }
 
 export async function deleteSong(songId: string): Promise<void> {
-  await db.transaction('rw', [db.songs, db.setlist_items, db.song_notes], async () => {
-    await db.setlist_items.where('song_id').equals(songId).delete();
-    await db.song_notes.where('song_id').equals(songId).delete();
-    await db.songs.delete(songId);
-  });
+  await db.transaction(
+    'rw',
+    [db.songs, db.setlist_items, db.song_notes, db.rehearsal_items, db.song_rehearsal_meta, db.song_member_progress],
+    async () => {
+      await db.setlist_items.where('song_id').equals(songId).delete();
+      await db.song_notes.where('song_id').equals(songId).delete();
+      await db.rehearsal_items.where('song_id').equals(songId).delete();
+      await db.song_rehearsal_meta.delete(songId);
+      await db.song_member_progress.where('song_id').equals(songId).delete();
+      await db.songs.delete(songId);
+    }
+  );
 
   if (isSupabaseConfigured && supabase) {
     try {
@@ -708,6 +812,277 @@ export async function adminResetUserPassword(
 
 
 // ==============================================================================
+// MÓDULO ENSAIO & TREINO EM CASA (CRUD + SUPABASE)
+// ==============================================================================
+
+export async function getAllRehearsals(): Promise<Rehearsal[]> {
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { data, error } = await supabase
+        .from('rehearsals')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (!error && data) {
+        for (const r of data) {
+          await db.rehearsals.put(r);
+        }
+      }
+    } catch (err) {
+      console.warn('Aviso ao buscar ensaios do Supabase:', err);
+    }
+  }
+  const list = await db.rehearsals.toArray();
+  return list.sort((a, b) => {
+    if (a.is_active && !b.is_active) return -1;
+    if (!a.is_active && b.is_active) return 1;
+    return (b.rehearsal_date || b.created_at).localeCompare(a.rehearsal_date || a.created_at);
+  });
+}
+
+export async function createRehearsal(
+  data: Omit<Rehearsal, 'id' | 'created_at'>
+): Promise<string> {
+  const id = `rehearsal-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+  const newRehearsal: Rehearsal = {
+    ...data,
+    id,
+    created_at: new Date().toISOString()
+  };
+
+  await db.rehearsals.put(newRehearsal);
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      await supabase.from('bands').upsert({ id: 'b001-rock-band', name: 'Delta Brothers' });
+      const { error } = await supabase.from('rehearsals').upsert(newRehearsal);
+      if (error) console.warn('Aviso ao salvar ensaio no Supabase:', error.message);
+    } catch (err) {
+      console.warn('Aviso ao sincronizar ensaio no Supabase:', err);
+    }
+  }
+
+  return id;
+}
+
+export async function updateRehearsal(id: string, updates: Partial<Rehearsal>): Promise<void> {
+  await db.rehearsals.update(id, updates);
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase.from('rehearsals').update(updates).eq('id', id);
+      if (error) console.warn('Aviso ao atualizar ensaio no Supabase:', error.message);
+    } catch (err) {
+      console.warn('Aviso ao atualizar ensaio no Supabase:', err);
+    }
+  }
+}
+
+export async function setActiveRehearsal(rehearsalId: string): Promise<void> {
+  await db.transaction('rw', db.rehearsals, async () => {
+    const all = await db.rehearsals.toArray();
+    for (const r of all) {
+      await db.rehearsals.update(r.id, { is_active: r.id === rehearsalId });
+    }
+  });
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      await supabase.from('rehearsals').update({ is_active: false }).neq('id', rehearsalId);
+      await supabase.from('rehearsals').update({ is_active: true }).eq('id', rehearsalId);
+    } catch (err) {
+      console.warn('Aviso ao marcar ensaio ativo no Supabase:', err);
+    }
+  }
+}
+
+export async function deleteRehearsal(id: string): Promise<void> {
+  await db.transaction('rw', [db.rehearsals, db.rehearsal_items], async () => {
+    await db.rehearsal_items.where('rehearsal_id').equals(id).delete();
+    await db.rehearsals.delete(id);
+  });
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      await supabase.from('rehearsals').delete().eq('id', id);
+    } catch (err) {
+      console.warn('Aviso ao excluir ensaio no Supabase:', err);
+    }
+  }
+}
+
+export async function saveRehearsalItems(
+  rehearsalId: string,
+  items: Array<{
+    song_id: string;
+    position: number;
+    focus_note?: string;
+  }>
+): Promise<void> {
+  const newItems: RehearsalItem[] = items.map((it) => ({
+    id: `ritem-${rehearsalId}-${it.position}-${Math.random().toString(36).substring(2, 6)}`,
+    rehearsal_id: rehearsalId,
+    song_id: it.song_id,
+    position: it.position,
+    focus_note: it.focus_note || '',
+    created_at: new Date().toISOString()
+  }));
+
+  await db.transaction('rw', db.rehearsal_items, async () => {
+    await db.rehearsal_items.where('rehearsal_id').equals(rehearsalId).delete();
+    for (const it of newItems) {
+      await db.rehearsal_items.add(it);
+    }
+  });
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      for (const it of items) {
+        const localSong = await db.songs.get(it.song_id);
+        if (localSong) {
+          const bpmNum = Number(localSong.bpm);
+          await supabase.from('songs').upsert({
+            id: localSong.id,
+            band_id: localSong.band_id || 'b001-rock-band',
+            title: localSong.title ? localSong.title.trim() : 'Sem título',
+            artist: localSong.artist ? localSong.artist.trim() : 'Delta Brothers',
+            key: localSong.key || 'E',
+            bpm: bpmNum > 0 && bpmNum < 350 ? bpmNum : 120,
+            duration_sec: Number(localSong.duration_sec) || 0,
+            lyrics: localSong.lyrics || '',
+            structure: localSong.structure || '',
+            created_at: localSong.created_at || new Date().toISOString()
+          });
+        }
+      }
+
+      await supabase.from('rehearsal_items').delete().eq('rehearsal_id', rehearsalId);
+      if (newItems.length > 0) {
+        const { error } = await supabase.from('rehearsal_items').insert(newItems);
+        if (error) console.warn('Aviso ao salvar itens do ensaio no Supabase:', error.message);
+      }
+    } catch (err) {
+      console.warn('Aviso ao sincronizar itens do ensaio no Supabase:', err);
+    }
+  }
+}
+
+export async function getRehearsalFullData(rehearsalId: string): Promise<RehearsalSongFull[]> {
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { data: cloudItems, error } = await supabase
+        .from('rehearsal_items')
+        .select('*')
+        .eq('rehearsal_id', rehearsalId)
+        .order('position');
+      if (!error && cloudItems) {
+        await db.transaction('rw', db.rehearsal_items, async () => {
+          await db.rehearsal_items.where('rehearsal_id').equals(rehearsalId).delete();
+          for (const it of cloudItems) {
+            await db.rehearsal_items.put(it);
+          }
+        });
+      }
+    } catch (err) {
+      console.warn('Aviso ao buscar itens do ensaio no Supabase:', err);
+    }
+  }
+
+  const items = await db.rehearsal_items
+    .where('rehearsal_id')
+    .equals(rehearsalId)
+    .sortBy('position');
+
+  const result: RehearsalSongFull[] = [];
+
+  for (const item of items) {
+    let song = await db.songs.get(item.song_id);
+    if (!song && isSupabaseConfigured && supabase) {
+      try {
+        const { data: cloudSong } = await supabase
+          .from('songs')
+          .select('*')
+          .eq('id', item.song_id)
+          .single();
+        if (cloudSong) {
+          song = cloudSong as Song;
+          await db.songs.put(song);
+        }
+      } catch {}
+    }
+    if (!song) continue;
+
+    const [meta, progressList, notes] = await Promise.all([
+      db.song_rehearsal_meta.get(song.id),
+      db.song_member_progress.where('song_id').equals(song.id).toArray(),
+      db.song_notes.where('song_id').equals(song.id).toArray()
+    ]);
+
+    result.push({
+      item,
+      song,
+      meta: meta || null,
+      progressList,
+      notes
+    });
+  }
+
+  return result;
+}
+
+export async function getAllSongRehearsalMeta(): Promise<SongRehearsalMeta[]> {
+  return await db.song_rehearsal_meta.toArray();
+}
+
+export async function saveSongRehearsalMeta(
+  data: Omit<SongRehearsalMeta, 'updated_at'>
+): Promise<void> {
+  const record: SongRehearsalMeta = {
+    ...data,
+    updated_at: new Date().toISOString()
+  };
+
+  await db.song_rehearsal_meta.put(record);
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase.from('song_rehearsal_meta').upsert(record);
+      if (error) console.warn('Aviso ao salvar metadados de ensaio no Supabase:', error.message);
+    } catch (err) {
+      console.warn('Aviso ao sincronizar metadados de ensaio:', err);
+    }
+  }
+}
+
+export async function getAllSongProgress(): Promise<SongMemberProgress[]> {
+  return await db.song_member_progress.toArray();
+}
+
+export async function saveSongMemberProgress(
+  data: Omit<SongMemberProgress, 'id' | 'updated_at'>
+): Promise<SongMemberProgress> {
+  const clampedProgress = Math.max(0, Math.min(100, Math.round(Number(data.progress) || 0)));
+  const record: SongMemberProgress = {
+    ...data,
+    id: `${data.song_id}__${data.user_id}`,
+    progress: clampedProgress,
+    updated_at: new Date().toISOString()
+  };
+
+  await db.song_member_progress.put(record);
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase.from('song_member_progress').upsert(record);
+      if (error) console.warn('Aviso ao salvar progresso no Supabase:', error.message);
+    } catch (err) {
+      console.warn('Aviso ao sincronizar progresso no Supabase:', err);
+    }
+  }
+
+  return record;
+}
+
+// ==============================================================================
 // BACKUP & RESTORE (PERSISTÊNCIA DE SEGURANÇA)
 // ==============================================================================
 
@@ -719,23 +1094,47 @@ export interface DatabaseBackup {
   setlists?: Setlist[];
   setlist_items?: SetlistItem[];
   song_notes?: SongNote[];
+  rehearsals?: Rehearsal[];
+  rehearsal_items?: RehearsalItem[];
+  song_rehearsal_meta?: SongRehearsalMeta[];
+  song_member_progress?: SongMemberProgress[];
 }
 
 export async function exportDatabaseBackup(): Promise<string> {
-  const bands = await db.bands.toArray();
-  const songs = await db.songs.toArray();
-  const setlists = await db.setlists.toArray();
-  const setlist_items = await db.setlist_items.toArray();
-  const song_notes = await db.song_notes.toArray();
+  const [
+    bands,
+    songs,
+    setlists,
+    setlist_items,
+    song_notes,
+    rehearsals,
+    rehearsal_items,
+    song_rehearsal_meta,
+    song_member_progress
+  ] = await Promise.all([
+    db.bands.toArray(),
+    db.songs.toArray(),
+    db.setlists.toArray(),
+    db.setlist_items.toArray(),
+    db.song_notes.toArray(),
+    db.rehearsals.toArray(),
+    db.rehearsal_items.toArray(),
+    db.song_rehearsal_meta.toArray(),
+    db.song_member_progress.toArray()
+  ]);
 
   const backup: DatabaseBackup = {
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     bands,
     songs,
     setlists,
     setlist_items,
-    song_notes
+    song_notes,
+    rehearsals,
+    rehearsal_items,
+    song_rehearsal_meta,
+    song_member_progress
   };
 
   return JSON.stringify(backup, null, 2);
@@ -750,31 +1149,49 @@ export async function importDatabaseBackup(jsonContent: string): Promise<{ succe
 
     const songsToImport = data.songs;
 
-    await db.transaction('rw', [db.bands, db.songs, db.setlists, db.setlist_items, db.song_notes], async () => {
-      if (data.bands?.length) {
-        for (const b of data.bands) {
-          await db.bands.put(b);
+    await db.transaction(
+      'rw',
+      [
+        db.bands,
+        db.songs,
+        db.setlists,
+        db.setlist_items,
+        db.song_notes,
+        db.rehearsals,
+        db.rehearsal_items,
+        db.song_rehearsal_meta,
+        db.song_member_progress
+      ],
+      async () => {
+        if (data.bands?.length) {
+          for (const b of data.bands) await db.bands.put(b);
+        }
+        for (const s of songsToImport) {
+          await db.songs.put(s);
+        }
+        if (data.setlists?.length) {
+          for (const sl of data.setlists) await db.setlists.put(sl);
+        }
+        if (data.setlist_items?.length) {
+          for (const item of data.setlist_items) await db.setlist_items.put(item);
+        }
+        if (data.song_notes?.length) {
+          for (const note of data.song_notes) await db.song_notes.put(note);
+        }
+        if (data.rehearsals?.length) {
+          for (const r of data.rehearsals) await db.rehearsals.put(r);
+        }
+        if (data.rehearsal_items?.length) {
+          for (const ri of data.rehearsal_items) await db.rehearsal_items.put(ri);
+        }
+        if (data.song_rehearsal_meta?.length) {
+          for (const m of data.song_rehearsal_meta) await db.song_rehearsal_meta.put(m);
+        }
+        if (data.song_member_progress?.length) {
+          for (const p of data.song_member_progress) await db.song_member_progress.put(p);
         }
       }
-      for (const s of songsToImport) {
-        await db.songs.put(s);
-      }
-      if (data.setlists?.length) {
-        for (const sl of data.setlists) {
-          await db.setlists.put(sl);
-        }
-      }
-      if (data.setlist_items?.length) {
-        for (const item of data.setlist_items) {
-          await db.setlist_items.put(item);
-        }
-      }
-      if (data.song_notes?.length) {
-        for (const note of data.song_notes) {
-          await db.song_notes.put(note);
-        }
-      }
-    });
+    );
 
     // Se o Supabase estiver configurado, sincroniza tudo imediatamente com a nuvem
     if (isSupabaseConfigured && supabase) {

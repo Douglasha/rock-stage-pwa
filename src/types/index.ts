@@ -89,4 +89,62 @@ export interface MemberProfile {
 
 export type AppViewMode = 'stage' | 'manager' | 'login' | 'pending';
 
+// ==============================================================================
+// MÓDULO ENSAIO & TREINO EM CASA
+// ==============================================================================
+
+export type RehearsalLifecycleStatus = 'studying' | 'ready' | 'show_ready';
+
+export interface Rehearsal {
+  id: string;
+  band_id: string;
+  title: string;
+  rehearsal_date: string | null;
+  location: string;
+  notes: string;
+  is_active: boolean;
+  created_at: string;
+}
+
+export interface RehearsalItem {
+  id: string;
+  rehearsal_id: string;
+  song_id: string;
+  position: number;
+  focus_note: string;
+  created_at: string;
+}
+
+export interface SongRehearsalMeta {
+  song_id: string;
+  reference_url: string;
+  tab_url: string;
+  tuning: string;
+  guitar_1_role: string;
+  guitar_2_role: string;
+  arrangement_notes: string;
+  rehearsal_status: RehearsalLifecycleStatus;
+  updated_at: string;
+}
+
+export interface SongMemberProgress {
+  id: string; // `${song_id}__${user_id}`
+  song_id: string;
+  user_id: string;
+  member_name: string;
+  instrument: InstrumentType;
+  progress: number; // 0..100
+  blocker_note: string;
+  not_applicable: boolean;
+  updated_at: string;
+}
+
+export interface RehearsalSongFull {
+  item: RehearsalItem;
+  song: Song;
+  meta: SongRehearsalMeta | null;
+  progressList: SongMemberProgress[];
+  notes: SongNote[];
+}
+
 

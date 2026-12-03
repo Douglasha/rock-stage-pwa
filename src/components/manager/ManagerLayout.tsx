@@ -9,11 +9,13 @@ import {
   Guitar,
   Mic,
   Drum,
-  UserCheck
+  UserCheck,
+  Headphones
 } from 'lucide-react';
 import { SetlistManager } from './SetlistManager';
 import { SongLibrary } from './SongLibrary';
 import { UserManagement } from './UserManagement';
+import { RehearsalManager } from '../rehearsal/RehearsalManager';
 import type { MemberProfile, InstrumentType, Song } from '../../types';
 
 interface ManagerLayoutProps {
@@ -31,7 +33,7 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
   onLogout,
   onChangeProfile
 }) => {
-  const [activeTab, setActiveTab] = useState<'setlists' | 'songs' | 'users'>('setlists');
+  const [activeTab, setActiveTab] = useState<'setlists' | 'rehearsal' | 'songs' | 'users'>('setlists');
   const isAdmin = currentProfile?.role === 'admin';
 
   const instrumentIcons: Record<InstrumentType, React.ReactNode> = {
@@ -115,6 +117,18 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
           </button>
 
           <button
+            onClick={() => setActiveTab('rehearsal')}
+            className={`flex items-center gap-2 py-3 border-b-2 transition ${
+              activeTab === 'rehearsal'
+                ? 'border-yellow-400 text-yellow-400'
+                : 'border-transparent text-zinc-400 hover:text-white'
+            }`}
+          >
+            <Headphones className="w-4 h-4" />
+            <span>Ensaio</span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('songs')}
             className={`flex items-center gap-2 py-3 border-b-2 transition ${
               activeTab === 'songs'
@@ -147,6 +161,12 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
       <main className="flex-1 overflow-y-auto w-full">
         <div className="max-w-6xl w-full mx-auto p-4 md:p-6 pb-16">
           {activeTab === 'setlists' && <SetlistManager onEnterStage={onEnterStage} />}
+          {activeTab === 'rehearsal' && (
+            <RehearsalManager
+              currentProfile={currentProfile}
+              onPlayStandaloneSong={onPlayStandaloneSong}
+            />
+          )}
           {activeTab === 'songs' && <SongLibrary onPlayStandaloneSong={onPlayStandaloneSong} />}
           {activeTab === 'users' && <UserManagement currentAdminId={currentProfile?.id || ''} />}
         </div>
