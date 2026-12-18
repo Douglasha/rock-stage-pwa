@@ -77,12 +77,12 @@ export const LyricsViewer: React.FC<LyricsViewerProps> = ({
                 key={index}
                 className={`mt-8 mb-3 inline-block px-3 py-1 rounded text-sm md:text-base font-black tracking-widest uppercase border ${
                   isChorus
-                    ? 'bg-yellow-500 text-black border-yellow-400 shadow-md shadow-yellow-500/20'
+                    ? 'bg-red-600 text-white border-red-500 shadow-md shadow-red-600/20'
                     : isSolo
                     ? 'bg-cyan-500 text-black border-cyan-400 shadow-md shadow-cyan-500/20'
                     : isIntro
                     ? 'bg-zinc-800 text-zinc-200 border-zinc-700'
-                    : 'bg-zinc-900 text-yellow-300 border-zinc-700'
+                    : 'bg-zinc-900 text-red-400 border-zinc-700'
                 }`}
               >
                 {block.text}

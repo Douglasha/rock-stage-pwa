@@ -99,7 +99,7 @@ const SortableSetlistRow: React.FC<SortableSetlistRowProps> = ({
       style={style}
       className={`border p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors ${
         isDragging
-          ? 'relative z-20 bg-zinc-900 border-yellow-400 shadow-2xl shadow-yellow-500/20 ring-1 ring-yellow-400/50'
+          ? 'relative z-20 bg-zinc-900 border-red-500 shadow-2xl shadow-red-600/20 ring-1 ring-red-500/50'
           : 'bg-zinc-900/90 border-zinc-800 hover:border-zinc-700'
       }`}
     >
@@ -112,8 +112,8 @@ const SortableSetlistRow: React.FC<SortableSetlistRowProps> = ({
           {...listeners}
           className={`p-2 -ml-1 rounded-lg flex-shrink-0 touch-none select-none cursor-grab active:cursor-grabbing transition ${
             isDragging
-              ? 'text-yellow-400 bg-zinc-800'
-              : 'text-zinc-500 hover:text-yellow-400 hover:bg-zinc-800/80'
+              ? 'text-red-500 bg-zinc-800'
+              : 'text-zinc-500 hover:text-red-400 hover:bg-zinc-800/80'
           }`}
           title="Arrastar para reordenar"
           aria-label={`Arrastar ${item.song.title} para reordenar`}
@@ -123,7 +123,7 @@ const SortableSetlistRow: React.FC<SortableSetlistRowProps> = ({
 
         <span
           className={`font-mono text-sm font-bold w-6 text-center flex-shrink-0 ${
-            isDragging ? 'text-yellow-400' : 'text-zinc-500'
+            isDragging ? 'text-red-500' : 'text-zinc-500'
           }`}
         >
           {String(index + 1).padStart(2, '0')}
@@ -145,7 +145,7 @@ const SortableSetlistRow: React.FC<SortableSetlistRowProps> = ({
         <select
           value={item.set_block}
           onChange={(e) => onUpdateItem(item.uid, 'set_block', e.target.value)}
-          className="px-2.5 py-1.5 rounded bg-black border border-zinc-700 text-xs text-yellow-400 font-bold focus:outline-none focus:border-yellow-400"
+          className="px-2.5 py-1.5 rounded bg-black border border-zinc-700 text-xs text-red-500 font-bold focus:outline-none focus:border-red-500"
         >
           {SET_BLOCKS.map((b) => (
             <option key={b} value={b}>
@@ -160,7 +160,7 @@ const SortableSetlistRow: React.FC<SortableSetlistRowProps> = ({
           value={item.override_key}
           onChange={(e) => onUpdateItem(item.uid, 'override_key', e.target.value)}
           placeholder="Tom (+/-)"
-          className="w-16 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-yellow-300 font-mono text-center focus:outline-none focus:border-yellow-400"
+          className="w-16 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-red-400 font-mono text-center focus:outline-none focus:border-red-500"
           title="Tom específico para este show (deixe em branco para tom original)"
         />
 
@@ -170,7 +170,7 @@ const SortableSetlistRow: React.FC<SortableSetlistRowProps> = ({
           value={item.specific_note}
           onChange={(e) => onUpdateItem(item.uid, 'specific_note', e.target.value)}
           placeholder="Nota de transição..."
-          className="flex-1 sm:w-44 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-yellow-400"
+          className="flex-1 sm:w-44 px-2 py-1.5 rounded bg-black border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-red-500"
           title="Indicação para o palco (ex: sem intervalo, virada de bateria)"
         />
 
@@ -372,7 +372,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
         {/* Topo do Modal */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-900/40">
           <div className="flex items-center gap-2">
-            <ListMusic className="w-5 h-5 text-yellow-400" />
+            <ListMusic className="w-5 h-5 text-red-500" />
             <h2 className="text-lg font-black uppercase tracking-wide">
               {setlistToEdit ? 'Editar Repertório / Ordem do Show' : 'Novo Repertório para o Show'}
             </h2>
@@ -399,7 +399,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="ex: Rock Fest 2026"
                 required
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm font-bold"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm font-bold"
               />
             </div>
             <div>
@@ -411,7 +411,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
                 value={venue}
                 onChange={(e) => setVenue(e.target.value)}
                 placeholder="ex: Galpão Rock Club"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm"
               />
             </div>
             <div>
@@ -422,7 +422,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm font-mono"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm font-mono"
               />
             </div>
           </div>
@@ -432,7 +432,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
             <div className="flex items-center gap-4 text-xs font-mono">
               <div>
                 <span className="text-zinc-500">MÚSICAS:</span>{' '}
-                <strong className="text-yellow-400 text-sm">{items.length}</strong>
+                <strong className="text-red-500 text-sm">{items.length}</strong>
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="w-3.5 h-3.5 text-zinc-400" />
@@ -446,7 +446,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsPickerOpen(true)}
-                className="flex-1 sm:flex-initial px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+                className="flex-1 sm:flex-initial px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-lg shadow-red-600/20 active:scale-95 transition"
               >
                 <ListPlus className="w-4 h-4 stroke-[2.5]" />
                 <span>Selecionar Músicas (+ Múltiplas)</span>
@@ -457,7 +457,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
                 <select
                   value={selectedSongToAdd}
                   onChange={(e) => setSelectedSongToAdd(e.target.value)}
-                  className="max-w-[160px] px-2.5 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs text-white focus:outline-none focus:border-yellow-400 truncate"
+                  className="max-w-[160px] px-2.5 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs text-white focus:outline-none focus:border-red-500 truncate"
                   title="Adicionar música individual"
                 >
                   {allSongs.map((s) => (
@@ -493,7 +493,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsPickerOpen(true)}
-                  className="px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs rounded-lg flex items-center gap-2 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+                  className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg flex items-center gap-2 shadow-lg shadow-red-600/20 active:scale-95 transition"
                 >
                   <ListPlus className="w-4 h-4 stroke-[2.5]" />
                   <span>Selecionar Músicas da Biblioteca</span>
@@ -537,7 +537,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+              className="px-5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-red-600/20 active:scale-95 transition"
             >
               <Save className="w-4 h-4" /> Salvar Repertório
             </button>

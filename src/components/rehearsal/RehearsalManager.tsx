@@ -59,7 +59,7 @@ const QUICK_PERCENTAGES = [0, 25, 50, 75, 100];
 const getInstrumentIcon = (instrument: InstrumentType) => {
   switch (instrument) {
     case 'guitar_1':
-      return <Guitar className="w-3.5 h-3.5 text-yellow-400 flex-shrink-0" />;
+      return <Guitar className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />;
     case 'guitar_2':
       return <Guitar className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />;
     case 'bass':
@@ -67,7 +67,7 @@ const getInstrumentIcon = (instrument: InstrumentType) => {
     case 'drums':
       return <Drum className="w-3.5 h-3.5 text-rose-400 flex-shrink-0" />;
     case 'vocals':
-      return <Mic className="w-3.5 h-3.5 text-yellow-300 flex-shrink-0" />;
+      return <Mic className="w-3.5 h-3.5 text-red-400 flex-shrink-0" />;
     case 'keys':
       return <Guitar className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />;
     default:
@@ -77,7 +77,7 @@ const getInstrumentIcon = (instrument: InstrumentType) => {
 
 const getBarColor = (pct: number) => {
   if (pct >= 80) return 'bg-emerald-400';
-  if (pct >= 50) return 'bg-yellow-400';
+  if (pct >= 50) return 'bg-amber-400';
   if (pct > 0) return 'bg-orange-500';
   return 'bg-zinc-700';
 };
@@ -232,7 +232,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-zinc-200 uppercase tracking-wide flex items-center gap-2">
-            <Headphones className="w-4 h-4 text-yellow-400" />
+            <Headphones className="w-4 h-4 text-red-500" />
             Sala de Ensaio &amp; Treino em Casa
           </h3>
           <p className="text-xs text-zinc-500 mt-0.5">
@@ -247,7 +247,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
             className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold text-xs rounded-lg transition disabled:opacity-50"
             title="Sincronizar ensaios e progresso da banda com a nuvem"
           >
-            <RefreshCw className={`w-3.5 h-3.5 text-yellow-400 ${isSyncing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-red-500 ${isSyncing ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Sincronizar</span>
           </button>
 
@@ -256,7 +256,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
               setRehearsalToEdit(null);
               setIsEditorOpen(true);
             }}
-            className="flex items-center gap-1.5 px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider text-xs rounded-lg shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+            className="flex items-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider text-xs rounded-lg shadow-lg shadow-red-600/20 active:scale-95 transition"
           >
             <Plus className="w-4 h-4" />
             Novo Ensaio
@@ -281,7 +281,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
       {/* Lista de Sessões de Ensaio */}
       {rehearsals.length === 0 ? (
         <div className="py-14 px-6 rounded-2xl bg-zinc-950 border border-dashed border-zinc-800 text-center space-y-3">
-          <Headphones className="w-10 h-10 text-yellow-400/70 mx-auto" />
+          <Headphones className="w-10 h-10 text-red-500/80 mx-auto" />
           <h4 className="text-base font-black uppercase text-white">
             Nenhum ensaio planejado ainda
           </h4>
@@ -293,7 +293,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
               setRehearsalToEdit(null);
               setIsEditorOpen(true);
             }}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs rounded-lg shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg shadow-lg shadow-red-600/20 active:scale-95 transition"
           >
             <Plus className="w-4 h-4" />
             Criar Primeiro Ensaio
@@ -311,7 +311,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                   onClick={() => handleSelectRehearsal(r.id)}
                   className={`cursor-pointer p-3.5 rounded-xl border transition flex flex-col justify-between gap-2.5 ${
                     isSelected
-                      ? 'bg-zinc-950 border-yellow-400 shadow-lg shadow-yellow-500/10'
+                      ? 'bg-zinc-950 border-red-500 shadow-lg shadow-red-600/15'
                       : 'bg-zinc-950/70 border-zinc-800 hover:border-zinc-700'
                   }`}
                 >
@@ -329,7 +329,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                         )}
                         {r.location && (
                           <span className="flex items-center gap-1 truncate">
-                            <MapPin className="w-3 h-3 text-yellow-400" />
+                            <MapPin className="w-3 h-3 text-red-500" />
                             {r.location}
                           </span>
                         )}
@@ -337,7 +337,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                     </div>
 
                     {r.is_active && (
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-yellow-400 text-black flex-shrink-0">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-red-600 text-white flex-shrink-0">
                         PRÓXIMO
                       </span>
                     )}
@@ -351,12 +351,12 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => handleMarkActive(r.id)}
-                        className="text-[11px] font-bold text-zinc-400 hover:text-yellow-400 transition"
+                        className="text-[11px] font-bold text-zinc-400 hover:text-red-400 transition"
                       >
                         Marcar como próximo
                       </button>
                     ) : (
-                      <span className="text-[11px] font-mono text-yellow-400/90">
+                      <span className="text-[11px] font-mono text-red-400/90">
                         Ensaio em destaque
                       </span>
                     )}
@@ -368,7 +368,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                           setRehearsalToEdit(r);
                           setIsEditorOpen(true);
                         }}
-                        className="p-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-yellow-400 transition"
+                        className="p-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-red-400 transition"
                         title="Editar pauta e músicas"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -417,11 +417,11 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                       Prontas (≥80%)
                     </div>
                   </div>
-                  <div className="px-3 py-2 rounded-xl bg-yellow-500/10 border border-yellow-500/30 text-center">
-                    <div className="text-lg font-black font-mono text-yellow-400">
+                  <div className="px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center">
+                    <div className="text-lg font-black font-mono text-amber-400">
                       {almostCount}
                     </div>
-                    <div className="text-[10px] font-bold uppercase text-yellow-300/90">
+                    <div className="text-[10px] font-bold uppercase text-amber-300/90">
                       Quase lá
                     </div>
                   </div>
@@ -448,7 +448,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                       setRehearsalToEdit(selectedRehearsal);
                       setIsEditorOpen(true);
                     }}
-                    className="px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs rounded-lg"
+                    className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg"
                   >
                     + Adicionar Músicas à Pauta
                   </button>
@@ -495,7 +495,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                               <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 font-mono">
                                 <span>{song.artist}</span>
                                 <span>•</span>
-                                <span className="text-yellow-400 font-bold">Tom: {song.key}</span>
+                                <span className="text-red-400 font-bold">Tom: {song.key}</span>
                                 <span>•</span>
                                 <span className="text-cyan-400">{song.bpm} BPM</span>
                                 {meta?.tuning && (
@@ -517,7 +517,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                                 Pronta p/ Ensaio (mín. {readiness.minProgress}%)
                               </span>
                             ) : readiness.status === 'almost' ? (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-yellow-500/15 border border-yellow-500/40 text-yellow-300 text-xs font-bold">
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold">
                                 <Clock className="w-3.5 h-3.5" />
                                 Quase lá —{' '}
                                 {readiness.bottleneck
@@ -536,7 +536,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                             <button
                               type="button"
                               onClick={() => setStudyModalSong(entry)}
-                              className="px-3 py-1.5 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs flex items-center gap-1.5 active:scale-95 transition"
+                              className="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs flex items-center gap-1.5 active:scale-95 transition"
                               title="Abrir Modo Treino com YouTube, Letra e Metrônomo"
                             >
                               {hasYouTube ? (
@@ -553,7 +553,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                               className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-bold text-xs flex items-center gap-1.5 transition"
                               title="Definir link YouTube, afinação, divisão de guitarras e combinados"
                             >
-                              <Sliders className="w-3.5 h-3.5 text-yellow-400" />
+                              <Sliders className="w-3.5 h-3.5 text-red-500" />
                               <span>Arranjo</span>
                             </button>
 
@@ -561,7 +561,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onPlayStandaloneSong(song)}
-                                className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-yellow-400 transition"
+                                className="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-red-400 transition"
                                 title="Abrir no Modo Palco"
                               >
                                 <Play className="w-4 h-4 fill-current" />
@@ -580,8 +580,8 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                           <div className="px-4 py-3 bg-zinc-900/40 border-b border-zinc-800/80 space-y-2 text-xs">
                             <div className="flex flex-wrap items-center gap-2">
                               {item.focus_note && (
-                                <span className="px-2.5 py-1 rounded-md bg-yellow-400/10 border border-yellow-500/30 text-yellow-200">
-                                  <strong className="text-yellow-400 uppercase text-[10px] mr-1">
+                                <span className="px-2.5 py-1 rounded-md bg-red-600/15 border border-red-500/30 text-red-200">
+                                  <strong className="text-red-400 uppercase text-[10px] mr-1">
                                     Foco:
                                   </strong>
                                   {item.focus_note}
@@ -617,7 +617,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                               <div className="flex flex-wrap gap-2 text-[11px]">
                                 {meta?.guitar_1_role && (
                                   <span className="px-2 py-0.5 rounded bg-black border border-zinc-800 text-zinc-200">
-                                    <strong className="text-yellow-400">Guit 1:</strong>{' '}
+                                    <strong className="text-red-400">Guit 1:</strong>{' '}
                                     {meta.guitar_1_role}
                                   </span>
                                 )}
@@ -657,7 +657,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                                     row.notApplicable
                                       ? 'bg-zinc-900/30 border-zinc-800/60 opacity-60'
                                       : isMe
-                                      ? 'bg-zinc-900 border-yellow-500/40'
+                                      ? 'bg-zinc-900 border-red-500/50'
                                       : 'bg-zinc-900/60 border-zinc-800/90'
                                   }`}
                                 >
@@ -682,7 +682,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                                           row.progress >= 80
                                             ? 'text-emerald-400'
                                             : row.progress >= 50
-                                            ? 'text-yellow-400'
+                                            ? 'text-amber-400'
                                             : 'text-red-400'
                                         }`}
                                       >
@@ -717,7 +717,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                           {currentProfile && (
                             <div className="pt-3 mt-1 border-t border-zinc-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                               <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-[11px] font-black uppercase text-yellow-400">
+                                <span className="text-[11px] font-black uppercase text-red-400">
                                   Seu preparo:
                                 </span>
 
@@ -740,8 +740,8 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                                           ? pct >= 80
                                             ? 'bg-emerald-500 text-black border-emerald-400'
                                             : pct >= 50
-                                            ? 'bg-yellow-400 text-black border-yellow-300'
-                                            : 'bg-red-500 text-white border-red-400'
+                                            ? 'bg-amber-400 text-black border-amber-300'
+                                            : 'bg-red-600 text-white border-red-500'
                                           : 'bg-black border-zinc-800 text-zinc-400 hover:text-white disabled:opacity-30'
                                       }`}
                                     >
@@ -765,7 +765,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                                       myNotApplicable
                                     )
                                   }
-                                  className="w-24 accent-yellow-400 cursor-pointer disabled:opacity-30"
+                                  className="w-24 accent-red-500 cursor-pointer disabled:opacity-30"
                                   title="Ajuste fino do seu percentual (de 5 em 5%)"
                                 />
 
@@ -781,7 +781,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                                         e.target.checked
                                       )
                                     }
-                                    className="rounded border-zinc-700 bg-black accent-yellow-400"
+                                    className="rounded border-zinc-700 bg-black accent-red-500"
                                   />
                                   <span>Não toco nesta</span>
                                 </label>
@@ -813,7 +813,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                                       }
                                     }}
                                     placeholder="Dúvida ou onde travou? (Enter para salvar)"
-                                    className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-yellow-400"
+                                    className="w-full px-2.5 py-1.5 rounded-lg bg-black border border-zinc-800 text-xs text-zinc-200 focus:outline-none focus:border-red-500"
                                   />
                                 </div>
                               )}

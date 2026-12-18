@@ -191,7 +191,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
         <div className="flex items-center justify-between gap-2 p-4 border-b border-zinc-800 bg-zinc-900/50">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-yellow-400 text-black">
+              <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-red-600 text-white">
                 MODO TREINO
               </span>
               <h2 className="text-base sm:text-xl font-black uppercase tracking-tight truncate">
@@ -201,7 +201,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400 mt-0.5 font-mono">
               <span>{song.artist}</span>
               <span>•</span>
-              <span className="text-yellow-400 font-bold">Tom: {song.key}</span>
+              <span className="text-red-400 font-bold">Tom: {song.key}</span>
               <span>•</span>
               <span className="text-cyan-400 font-bold">{song.bpm} BPM</span>
               {meta?.tuning && (
@@ -223,7 +223,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
               className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200 flex items-center gap-1.5"
               title="Editar links e combinados"
             >
-              <Sliders className="w-3.5 h-3.5 text-yellow-400" />
+              <Sliders className="w-3.5 h-3.5 text-red-500" />
               <span className="hidden sm:inline">Editar Arranjo</span>
             </button>
             <button
@@ -266,7 +266,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
                   <button
                     type="button"
                     onClick={onOpenMetaEditor}
-                    className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-yellow-400 text-xs font-bold rounded-lg transition"
+                    className="px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-red-400 text-xs font-bold rounded-lg transition"
                   >
                     + Adicionar Link da Versão Oficial
                   </button>
@@ -308,7 +308,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   {isPlayingClick ? (
-                    <Volume2 className="w-4 h-4 text-yellow-400 animate-pulse" />
+                    <Volume2 className="w-4 h-4 text-red-500 animate-pulse" />
                   ) : (
                     <VolumeX className="w-4 h-4 text-zinc-500" />
                   )}
@@ -325,7 +325,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
                       className={`w-2.5 h-2.5 rounded-full transition-transform ${
                         activeBeat === beat
                           ? beat === 1
-                            ? 'bg-yellow-400 scale-125 shadow-sm shadow-yellow-400'
+                            ? 'bg-red-500 scale-125 shadow-sm shadow-red-500'
                             : 'bg-cyan-400 scale-110'
                           : 'bg-zinc-700'
                       }`}
@@ -362,8 +362,8 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
                   onClick={() => setIsPlayingClick((p) => !p)}
                   className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition active:scale-95 ${
                     isPlayingClick
-                      ? 'bg-red-500 hover:bg-red-400 text-white'
-                      : 'bg-yellow-400 hover:bg-yellow-300 text-black'
+                      ? 'bg-zinc-700 hover:bg-zinc-600 text-white'
+                      : 'bg-red-600 hover:bg-red-500 text-white'
                   }`}
                 >
                   {isPlayingClick ? 'Parar Click' : 'Tocar Click'}
@@ -392,14 +392,14 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
 
             {/* Combinados de Arranjo e Divisão de Guitarras */}
             <div className="p-3.5 rounded-xl bg-zinc-900/70 border border-zinc-800 space-y-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-black uppercase text-yellow-400">
+              <div className="flex items-center gap-1.5 text-xs font-black uppercase text-red-500">
                 <Guitar className="w-4 h-4" />
                 <span>Combinados da Banda</span>
               </div>
 
               {focusNote && (
-                <div className="p-2 rounded-lg bg-yellow-400/10 border border-yellow-500/30 text-xs text-yellow-200">
-                  <strong className="uppercase text-[10px] text-yellow-400 block">
+                <div className="p-2 rounded-lg bg-red-600/15 border border-red-500/30 text-xs text-red-200">
+                  <strong className="uppercase text-[10px] text-red-400 block">
                     Foco neste ensaio:
                   </strong>
                   {focusNote}
@@ -409,7 +409,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
               <div className="space-y-1.5 text-xs">
                 {meta?.guitar_1_role && (
                   <div className="p-2 rounded bg-black/60 border border-zinc-800">
-                    <span className="text-yellow-400 font-bold">Guitarra 1:</span>{' '}
+                    <span className="text-red-400 font-bold">Guitarra 1:</span>{' '}
                     <span className="text-zinc-200">{meta.guitar_1_role}</span>
                   </div>
                 )}
@@ -469,7 +469,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
                         key={i}
                         className={`inline-block px-2.5 py-0.5 rounded text-xs font-black uppercase my-1 border ${
                           isChorus
-                            ? 'bg-yellow-400 text-black border-yellow-300'
+                            ? 'bg-red-600 text-white border-red-500'
                             : isSolo
                             ? 'bg-cyan-500 text-black border-cyan-400'
                             : 'bg-zinc-800 text-zinc-200 border-zinc-700'
@@ -524,7 +524,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
                         ? val >= 80
                           ? 'bg-emerald-500 text-black border-emerald-400'
                           : val >= 50
-                          ? 'bg-yellow-400 text-black border-yellow-300'
+                          ? 'bg-amber-400 text-black border-amber-300'
                           : 'bg-red-500 text-white border-red-400'
                         : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white disabled:opacity-30'
                     }`}
@@ -544,7 +544,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
                   onChange={(e) => setBlockerNote(e.target.value)}
                   onBlur={() => handleSaveMyProgress(progress, blockerNote, notApplicable)}
                   placeholder="Alguma dúvida ou parte difícil? (opcional)"
-                  className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-black border border-zinc-700 text-xs text-white focus:outline-none focus:border-yellow-400"
+                  className="w-full pl-8 pr-2.5 py-1.5 rounded-lg bg-black border border-zinc-700 text-xs text-white focus:outline-none focus:border-red-500"
                 />
               </div>
 

@@ -135,7 +135,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar por título ou artista..."
-                className="w-full pl-9 pr-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-yellow-400"
+                className="w-full pl-9 pr-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-red-500"
               />
             </div>
 
@@ -143,7 +143,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
             <select
               value={filterKey}
               onChange={(e) => setFilterKey(e.target.value)}
-              className="px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-xs font-bold text-yellow-400 focus:outline-none focus:border-yellow-400"
+              className="px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-xs font-bold text-red-500 focus:outline-none focus:border-red-500"
             >
               <option value="all">Todos os Tons</option>
               {availableKeys.map((k) => (
@@ -170,7 +170,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
               title="Exportar arquivo JSON com todas as músicas e cifras para backup"
               className="flex items-center gap-1.5 px-3 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-white font-bold text-xs rounded-lg transition"
             >
-              <Download className="w-3.5 h-3.5 text-yellow-400" />
+              <Download className="w-3.5 h-3.5 text-red-500" />
               <span className="hidden sm:inline">Exportar Backup</span>
             </button>
 
@@ -198,7 +198,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
             {/* Botão Nova Música */}
             <button
               onClick={handleCreateSong}
-              className="flex items-center justify-center gap-1.5 px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider text-xs rounded-lg shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+              className="flex items-center justify-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider text-xs rounded-lg shadow-lg shadow-red-600/20 active:scale-95 transition"
             >
               <Plus className="w-4 h-4" />
               <span>Nova Música</span>
@@ -208,7 +208,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
 
         {/* Contador de Músicas */}
         <div className="flex items-center justify-between text-xs text-zinc-400 font-mono px-1">
-          <span>Repertório total: <strong className="text-yellow-400 font-bold">{songs.length}</strong> músicas cadastradas</span>
+          <span>Repertório total: <strong className="text-red-500 font-bold">{songs.length}</strong> músicas cadastradas</span>
           {filteredSongs.length !== songs.length && (
             <span>Filtradas: <strong className="text-white">{filteredSongs.length}</strong></span>
           )}
@@ -241,13 +241,13 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
               >
                 <div className="min-w-0 flex items-center gap-3">
                   {/* Badge de Tom */}
-                  <div className="w-11 h-11 rounded-lg bg-yellow-400/10 border border-yellow-500/30 flex flex-col items-center justify-center text-yellow-400 font-black flex-shrink-0">
-                    <span className="text-[9px] uppercase leading-none font-bold text-yellow-500/80">TOM</span>
+                  <div className="w-11 h-11 rounded-lg bg-red-600/10 border border-red-600/30 flex flex-col items-center justify-center text-red-500 font-black flex-shrink-0">
+                    <span className="text-[9px] uppercase leading-none font-bold text-red-400/80">TOM</span>
                     <span className="text-base leading-tight">{song.key}</span>
                   </div>
 
                   <div className="min-w-0">
-                    <h4 className="font-bold text-sm text-white truncate group-hover:text-yellow-400 transition">
+                    <h4 className="font-bold text-sm text-white truncate group-hover:text-red-400 transition">
                       {song.title}
                     </h4>
                     <p className="text-xs text-zinc-400 truncate">{song.artist}</p>
@@ -272,7 +272,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
                   {onPlayStandaloneSong && (
                     <button
                       onClick={() => onPlayStandaloneSong(song)}
-                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs shadow-md shadow-yellow-500/10 active:scale-95 transition"
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs shadow-md shadow-red-600/10 active:scale-95 transition"
                       title="Abrir imediatamente no Modo Palco Avulso"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
@@ -282,7 +282,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
 
                   <button
                     onClick={() => handleEditSong(song)}
-                    className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-yellow-400 transition"
+                    className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-red-400 transition"
                     title="Editar música e letra"
                   >
                     <Edit2 className="w-4 h-4" />

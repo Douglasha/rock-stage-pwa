@@ -65,7 +65,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
         <div className="p-4 border-b border-zinc-800 space-y-3 flex-shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 min-w-0">
-              <Music className="w-5 h-5 text-yellow-400 flex-shrink-0" />
+              <Music className="w-5 h-5 text-red-500 flex-shrink-0" />
               <h2 className="text-lg font-black uppercase tracking-wider truncate">
                 {isStandalone ? 'Música Avulsa' : (setlistTitle || 'Repertório do Show')}
               </h2>
@@ -86,7 +86,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
                 onRestoreOriginalSetlist();
                 onClose();
               }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-gradient-to-r from-yellow-500 to-amber-500 hover:from-yellow-400 hover:to-amber-400 text-black font-black uppercase text-xs tracking-wider rounded-lg shadow-lg active:scale-[0.98] transition"
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-black uppercase text-xs tracking-wider rounded-lg shadow-lg active:scale-[0.98] transition"
             >
               <ArrowLeft className="w-4 h-4 stroke-[3]" />
               <span>Voltar ao Repertório do Show</span>
@@ -103,7 +103,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
               }}
               className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-bold uppercase tracking-wide transition ${
                 !showLibraryView
-                  ? 'bg-yellow-400 text-black font-black shadow'
+                  ? 'bg-red-600 text-white font-black shadow'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -115,7 +115,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
               onClick={() => setDrawerTab('library')}
               className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-bold uppercase tracking-wide transition ${
                 showLibraryView
-                  ? 'bg-yellow-400 text-black font-black shadow'
+                  ? 'bg-red-600 text-white font-black shadow'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -132,7 +132,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
               placeholder="Buscar qualquer música na biblioteca..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg pl-9 pr-8 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-yellow-400 font-sans"
+              className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg pl-9 pr-8 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 font-sans"
             />
             {searchTerm && (
               <button
@@ -151,7 +151,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
             <>
               <div className="flex items-center justify-between px-1 py-1 text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
                 <span>Biblioteca ({searchResults.length})</span>
-                <span className="text-yellow-400 flex items-center gap-1">
+                <span className="text-red-500 flex items-center gap-1">
                   <Sparkles className="w-3 h-3" /> Toque para tocar avulso
                 </span>
               </div>
@@ -170,10 +170,10 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
                         onClose();
                       }
                     }}
-                    className="p-3 rounded-lg border bg-zinc-950 border-zinc-800/80 hover:bg-zinc-900 hover:border-yellow-500/50 cursor-pointer transition active:scale-[0.99] flex items-center justify-between gap-3 group"
+                    className="p-3 rounded-lg border bg-zinc-950 border-zinc-800/80 hover:bg-zinc-900 hover:border-red-500/50 cursor-pointer transition active:scale-[0.99] flex items-center justify-between gap-3 group"
                   >
                     <div className="min-w-0">
-                      <div className="font-bold text-sm text-white group-hover:text-yellow-400 transition truncate">
+                      <div className="font-bold text-sm text-white group-hover:text-red-400 transition truncate">
                         {song.title}
                       </div>
                       <div className="text-xs text-zinc-400 truncate">
@@ -182,7 +182,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
                     </div>
 
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="bg-zinc-900 border border-zinc-700 text-yellow-400 font-black text-xs px-2 py-1 rounded">
+                      <span className="bg-zinc-900 border border-zinc-700 text-red-500 font-black text-xs px-2 py-1 rounded">
                         {song.key}
                       </span>
                       {song.bpm > 0 && (
@@ -190,7 +190,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
                           {song.bpm}
                         </span>
                       )}
-                      <span className="flex items-center gap-1 bg-yellow-400 hover:bg-yellow-300 text-black text-[11px] font-black uppercase px-2 py-1 rounded shadow transition">
+                      <span className="flex items-center gap-1 bg-red-600 hover:bg-red-500 text-white text-[11px] font-black uppercase px-2 py-1 rounded shadow transition">
                         <Play className="w-3 h-3 fill-current" /> Tocar
                       </span>
                     </div>
@@ -212,14 +212,14 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
                     }}
                     className={`p-3 rounded-lg border cursor-pointer transition active:scale-[0.99] flex items-center justify-between gap-3 ${
                       isCurrent
-                        ? 'bg-yellow-500/10 border-yellow-500 text-white shadow-lg shadow-yellow-500/10'
+                        ? 'bg-red-600/10 border-red-600 text-white shadow-lg shadow-red-600/10'
                         : 'bg-zinc-950 border-zinc-800/80 hover:bg-zinc-900 text-zinc-300'
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
                         className={`font-mono text-sm font-bold w-6 text-center ${
-                          isCurrent ? 'text-yellow-400' : 'text-zinc-500'
+                          isCurrent ? 'text-red-500' : 'text-zinc-500'
                         }`}
                       >
                         {String(index + 1).padStart(2, '0')}
@@ -231,7 +231,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
                             {item.song.title}
                           </span>
                           {isCurrent && (
-                            <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-yellow-400 text-black px-1.5 py-0.5 rounded">
+                            <span className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-red-600 text-white px-1.5 py-0.5 rounded">
                               <Play className="w-2.5 h-2.5 fill-current" /> AGORA
                             </span>
                           )}
@@ -248,7 +248,7 @@ export const SetlistQuickDrawer: React.FC<SetlistQuickDrawerProps> = ({
                     </div>
 
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="bg-zinc-900 border border-zinc-700 text-yellow-400 font-black text-xs px-2 py-1 rounded">
+                      <span className="bg-zinc-900 border border-zinc-700 text-red-500 font-black text-xs px-2 py-1 rounded">
                         {item.effectiveKey}
                       </span>
                       {item.song.bpm > 0 && (

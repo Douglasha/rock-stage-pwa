@@ -28,7 +28,7 @@ export const StageHeader: React.FC<StageHeaderProps> = ({
       <div className="flex items-center justify-between gap-2 text-xs font-mono mb-2">
         <div className="flex items-center gap-2">
           {/* Indicador de Bloco e Posição */}
-          <span className="bg-zinc-800 text-yellow-400 font-bold px-2 py-0.5 rounded uppercase tracking-wider text-xs border border-zinc-700">
+          <span className="bg-zinc-800 text-red-500 font-bold px-2 py-0.5 rounded uppercase tracking-wider text-xs border border-zinc-700">
             {item.set_block || 'Set'}
           </span>
           <span className="text-zinc-300 font-semibold">
@@ -65,7 +65,7 @@ export const StageHeader: React.FC<StageHeaderProps> = ({
             onClick={onOpenNotes}
             className={`flex items-center gap-1 px-2.5 py-1 rounded font-sans text-xs font-bold transition active:scale-95 ${
               hasNotes
-                ? 'bg-amber-500/20 text-yellow-300 border border-yellow-500/50 hover:bg-amber-500/30'
+                ? 'bg-red-600/20 text-red-400 border border-red-500/50 hover:bg-red-600/30'
                 : 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:bg-zinc-800'
             }`}
             title="Anotações do instrumento para esta música"
@@ -80,7 +80,7 @@ export const StageHeader: React.FC<StageHeaderProps> = ({
             className="flex items-center gap-1 bg-zinc-900 hover:bg-zinc-800 text-white font-sans text-xs font-bold px-2.5 py-1 rounded border border-zinc-700 transition active:scale-95"
             title="Abrir lista de músicas do show"
           >
-            <ListMusic className="w-3.5 h-3.5 text-yellow-400" />
+            <ListMusic className="w-3.5 h-3.5 text-red-500" />
             <span className="hidden sm:inline">SETLIST</span>
           </button>
 
@@ -112,7 +112,7 @@ export const StageHeader: React.FC<StageHeaderProps> = ({
         {/* Badges de Palco: Tom e BPM */}
         <div className="flex items-center gap-2 mt-1 sm:mt-0 flex-shrink-0">
           {/* Tom / Key */}
-          <div className="flex flex-col items-center justify-center bg-yellow-400 text-black px-3 py-1 rounded-md shadow-lg shadow-yellow-500/20 font-black min-w-[58px]">
+          <div className="flex flex-col items-center justify-center bg-red-600 text-white px-3 py-1 rounded-md shadow-lg shadow-red-600/20 font-black min-w-[58px]">
             <span className="text-[10px] uppercase tracking-wider font-extrabold leading-none">TOM</span>
             <span className="text-xl sm:text-2xl leading-none">{effectiveKey}</span>
           </div>
@@ -133,8 +133,8 @@ export const StageHeader: React.FC<StageHeaderProps> = ({
       {/* Barra de Próxima Música (Zero Dead Air) */}
       <div className="bg-zinc-950 border border-zinc-800/80 rounded px-2.5 py-1 flex items-center justify-between text-xs">
         <div className="flex items-center gap-1.5 text-zinc-400 font-mono truncate">
-          <Music2 className="w-3.5 h-3.5 text-yellow-500 flex-shrink-0" />
-          <span className="text-yellow-400 font-bold uppercase">PRÓXIMA:</span>
+          <Music2 className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />
+          <span className="text-red-500 font-bold uppercase">PRÓXIMA:</span>
           {nextSong ? (
             <span className="text-zinc-200 font-bold truncate">
               {nextSong.song.title} ({nextSong.effectiveKey})
@@ -145,7 +145,7 @@ export const StageHeader: React.FC<StageHeaderProps> = ({
         </div>
 
         {item.specific_note && (
-          <span className="text-yellow-300/90 text-[11px] font-sans truncate ml-2 hidden md:inline">
+          <span className="text-red-400/90 text-[11px] font-sans truncate ml-2 hidden md:inline">
             ⚠️ {item.specific_note}
           </span>
         )}

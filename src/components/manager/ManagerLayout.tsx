@@ -36,17 +36,17 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
   const isAdmin = currentProfile?.role === 'admin';
 
   const instrumentIcons: Record<InstrumentType, React.ReactNode> = {
-    guitar_1: <Guitar className="w-4 h-4 text-yellow-400" />,
+    guitar_1: <Guitar className="w-4 h-4 text-red-500" />,
     guitar_2: <Guitar className="w-4 h-4 text-amber-500" />,
     bass: <Guitar className="w-4 h-4 text-cyan-400" />,
     drums: <Drum className="w-4 h-4 text-rose-400" />,
-    vocals: <Mic className="w-4 h-4 text-yellow-300" />,
+    vocals: <Mic className="w-4 h-4 text-red-400" />,
     keys: <Guitar className="w-4 h-4 text-purple-400" />,
     general: <UserCheck className="w-4 h-4 text-zinc-400" />
   };
 
   return (
-    <div className="h-screen w-full bg-black text-white flex flex-col overflow-hidden selection:bg-yellow-500 selection:text-black">
+    <div className="h-screen w-full bg-black text-white flex flex-col overflow-hidden selection:bg-red-600 selection:text-white">
       {/* Top Header */}
       <header className="bg-zinc-950 border-b border-zinc-800 px-4 py-3 select-none flex-shrink-0">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -76,7 +76,7 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={() => onEnterStage()}
-              className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider text-xs sm:text-sm rounded-xl shadow-xl shadow-yellow-500/20 active:scale-95 transition"
+              className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider text-xs sm:text-sm rounded-xl shadow-xl shadow-red-600/20 active:scale-95 transition"
             >
               <Play className="w-4 h-4 fill-current" />
               <span>Modo Palco ⚡</span>
@@ -108,7 +108,7 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
             onClick={() => setActiveTab('setlists')}
             className={`flex items-center gap-2 py-3 border-b-2 transition ${
               activeTab === 'setlists'
-                ? 'border-yellow-400 text-yellow-400'
+                ? 'border-red-500 text-red-500'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -120,7 +120,7 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
             onClick={() => setActiveTab('rehearsal')}
             className={`flex items-center gap-2 py-3 border-b-2 transition ${
               activeTab === 'rehearsal'
-                ? 'border-yellow-400 text-yellow-400'
+                ? 'border-red-500 text-red-500'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -132,7 +132,7 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
             onClick={() => setActiveTab('songs')}
             className={`flex items-center gap-2 py-3 border-b-2 transition ${
               activeTab === 'songs'
-                ? 'border-yellow-400 text-yellow-400'
+                ? 'border-red-500 text-red-500'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -146,11 +146,11 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
               onClick={() => setActiveTab('users')}
               className={`flex items-center gap-2 py-3 border-b-2 transition ${
                 activeTab === 'users'
-                  ? 'border-yellow-400 text-yellow-400 font-black'
-                  : 'border-transparent text-yellow-500/80 hover:text-yellow-400'
+                  ? 'border-red-500 text-red-500 font-black'
+                  : 'border-transparent text-red-400/80 hover:text-red-400'
               }`}
             >
-              <Users className="w-4 h-4 text-yellow-400" />
+              <Users className="w-4 h-4 text-red-500" />
               <span>Integrantes & Permissões</span>
             </button>
           )}

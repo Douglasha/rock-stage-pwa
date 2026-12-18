@@ -224,7 +224,7 @@ export function App() {
         <div className="flex gap-3">
           <button
             onClick={() => setViewMode('manager')}
-            className="flex items-center gap-2 px-6 py-3 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider rounded-lg shadow-lg active:scale-95 transition text-xs"
+            className="flex items-center gap-2 px-6 py-3 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider rounded-lg shadow-lg active:scale-95 transition text-xs"
           >
             Abrir Gerenciador de Repertórios
           </button>
@@ -238,7 +238,7 @@ export function App() {
     <div className="relative h-screen w-screen bg-black overflow-hidden">
       {!isOnline && (
         <div className="absolute top-1 right-2 z-50 flex items-center gap-1 bg-zinc-900/90 border border-zinc-700 text-zinc-400 text-[10px] px-2 py-0.5 rounded-full font-mono pointer-events-none">
-          <WifiOff className="w-3 h-3 text-yellow-400" />
+          <WifiOff className="w-3 h-3 text-red-500" />
           <span>OFFLINE (DEXIE)</span>
         </div>
       )}

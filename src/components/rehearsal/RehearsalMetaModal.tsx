@@ -86,7 +86,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
         <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-900/40">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <Sliders className="w-5 h-5 text-yellow-400 flex-shrink-0" />
+              <Sliders className="w-5 h-5 text-red-500 flex-shrink-0" />
               <h2 className="text-base sm:text-lg font-black uppercase tracking-wide truncate">
                 Versão Oficial &amp; Arranjo
               </h2>
@@ -123,7 +123,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
               value={referenceUrl}
               onChange={(e) => setReferenceUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm"
             />
             <p className="text-[11px] text-zinc-500 mt-1">
               Todos os integrantes vão tirar exatamente por esta versão no Modo Treino.
@@ -141,14 +141,14 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
               value={tabUrl}
               onChange={(e) => setTabUrl(e.target.value)}
               placeholder="https://www.songsterr.com/... ou CifraClub"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm"
+              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm"
             />
           </div>
 
           {/* Afinação e Status */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-yellow-400 uppercase mb-1">
+              <label className="block text-xs font-bold text-red-500 uppercase mb-1">
                 Afinação dos Instrumentos
               </label>
               <input
@@ -157,7 +157,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
                 value={tuning}
                 onChange={(e) => setTuning(e.target.value)}
                 placeholder="ex: Meio Tom Abaixo (Eb)"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm font-bold"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm font-bold"
               />
               <datalist id="tuning-presets">
                 {TUNING_PRESETS.map((preset) => (
@@ -173,7 +173,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as RehearsalLifecycleStatus)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm font-bold"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm font-bold"
               >
                 <option value="studying">Em Estudo (Tirando em casa)</option>
                 <option value="ready">Pronta p/ Ensaio</option>
@@ -184,7 +184,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
 
           {/* Divisão de Guitarras */}
           <div className="p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-black uppercase text-yellow-400">
+            <div className="flex items-center gap-1.5 text-xs font-black uppercase text-red-500">
               <Guitar className="w-4 h-4" />
               <span>Divisão de Guitarras / Papéis</span>
             </div>
@@ -199,7 +199,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
                   value={guitar1Role}
                   onChange={(e) => setGuitar1Role(e.target.value)}
                   placeholder="ex: Douglas — Riff principal + Solo 1"
-                  className="w-full px-3 py-2 rounded-lg bg-black border border-zinc-700 text-white focus:outline-none focus:border-yellow-400 text-xs"
+                  className="w-full px-3 py-2 rounded-lg bg-black border border-zinc-700 text-white focus:outline-none focus:border-red-500 text-xs"
                 />
               </div>
 
@@ -212,7 +212,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
                   value={guitar2Role}
                   onChange={(e) => setGuitar2Role(e.target.value)}
                   placeholder="ex: Rafael — Base pesada + Dobra refrão"
-                  className="w-full px-3 py-2 rounded-lg bg-black border border-zinc-700 text-white focus:outline-none focus:border-yellow-400 text-xs"
+                  className="w-full px-3 py-2 rounded-lg bg-black border border-zinc-700 text-white focus:outline-none focus:border-red-500 text-xs"
                 />
               </div>
             </div>
@@ -246,7 +246,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
               placeholder={
                 'Ex:\n• Intro: Bateria conta 4 no chimbal e entra todo mundo junto\n• Backing vocals no refrão: Baixo + Guitarra 2\n• Fim: Sem fade-out — termina seco no último acorde de A'
               }
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-xs leading-relaxed"
+              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-xs leading-relaxed"
             />
           </div>
 
@@ -262,7 +262,7 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-yellow-500/20 active:scale-95 transition disabled:opacity-50"
+              className="px-5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-red-600/20 active:scale-95 transition disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               {saving ? 'Salvando...' : 'Salvar Combinados'}

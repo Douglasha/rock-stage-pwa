@@ -90,7 +90,7 @@ const SortableRehearsalRow: React.FC<SortableRehearsalRowProps> = ({
       style={style}
       className={`border p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-colors ${
         isDragging
-          ? 'relative z-20 bg-zinc-900 border-yellow-400 shadow-2xl shadow-yellow-500/20 ring-1 ring-yellow-400/50'
+          ? 'relative z-20 bg-zinc-900 border-red-500 shadow-2xl shadow-red-600/20 ring-1 ring-red-500/50'
           : 'bg-zinc-900/90 border-zinc-800 hover:border-zinc-700'
       }`}
     >
@@ -102,8 +102,8 @@ const SortableRehearsalRow: React.FC<SortableRehearsalRowProps> = ({
           {...listeners}
           className={`p-2 -ml-1 rounded-lg flex-shrink-0 touch-none select-none cursor-grab active:cursor-grabbing transition ${
             isDragging
-              ? 'text-yellow-400 bg-zinc-800'
-              : 'text-zinc-500 hover:text-yellow-400 hover:bg-zinc-800/80'
+              ? 'text-red-500 bg-zinc-800'
+              : 'text-zinc-500 hover:text-red-400 hover:bg-zinc-800/80'
           }`}
           title="Arrastar para reordenar"
           aria-label={`Arrastar ${item.song.title} para reordenar`}
@@ -113,7 +113,7 @@ const SortableRehearsalRow: React.FC<SortableRehearsalRowProps> = ({
 
         <span
           className={`font-mono text-sm font-bold w-6 text-center flex-shrink-0 ${
-            isDragging ? 'text-yellow-400' : 'text-zinc-500'
+            isDragging ? 'text-red-500' : 'text-zinc-500'
           }`}
         >
           {String(index + 1).padStart(2, '0')}
@@ -133,7 +133,7 @@ const SortableRehearsalRow: React.FC<SortableRehearsalRowProps> = ({
           value={item.focus_note}
           onChange={(e) => onUpdateFocus(item.uid, e.target.value)}
           placeholder="Foco no ensaio (ex: passar final 3x)..."
-          className="flex-1 sm:w-64 px-2.5 py-1.5 rounded bg-black border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-yellow-400"
+          className="flex-1 sm:w-64 px-2.5 py-1.5 rounded bg-black border border-zinc-700 text-xs text-zinc-200 focus:outline-none focus:border-red-500"
         />
 
         <button
@@ -319,7 +319,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
         {/* Topo */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-900/40">
           <div className="flex items-center gap-2">
-            <Headphones className="w-5 h-5 text-yellow-400" />
+            <Headphones className="w-5 h-5 text-red-500" />
             <h2 className="text-lg font-black uppercase tracking-wide">
               {rehearsalToEdit ? 'Editar Pauta de Ensaio' : 'Nova Sessão de Ensaio'}
             </h2>
@@ -346,7 +346,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="ex: Ensaio Quinta — Novas"
                 required
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm font-bold"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm font-bold"
               />
             </div>
 
@@ -359,7 +359,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="ex: Estúdio Rock House"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm"
               />
             </div>
 
@@ -371,7 +371,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
                 type="date"
                 value={rehearsalDate}
                 onChange={(e) => setRehearsalDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm font-mono"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm font-mono"
               />
             </div>
           </div>
@@ -386,14 +386,14 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="ex: Fechar as 4 músicas novas em Eb e ajustar viradas antes do show de sábado"
-              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-yellow-400 text-xs"
+              className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 focus:outline-none focus:border-red-500 text-xs"
             />
           </div>
 
           {/* Barra de adição */}
           <div className="p-3 bg-zinc-900/60 border border-zinc-800 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-3">
             <div className="text-xs font-mono text-zinc-400">
-              PAUTA: <strong className="text-yellow-400 text-sm">{items.length}</strong> música
+              PAUTA: <strong className="text-red-500 text-sm">{items.length}</strong> música
               {items.length === 1 ? '' : 's'}
             </div>
 
@@ -401,7 +401,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
               <button
                 type="button"
                 onClick={() => setIsPickerOpen(true)}
-                className="flex-1 sm:flex-initial px-4 py-2 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+                className="flex-1 sm:flex-initial px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg flex items-center justify-center gap-1.5 shadow-lg shadow-red-600/20 active:scale-95 transition"
               >
                 <ListPlus className="w-4 h-4 stroke-[2.5]" />
                 <span>Selecionar Músicas (+ Múltiplas)</span>
@@ -411,7 +411,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
                 <select
                   value={selectedSongToAdd}
                   onChange={(e) => setSelectedSongToAdd(e.target.value)}
-                  className="max-w-[170px] px-2.5 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs text-white focus:outline-none focus:border-yellow-400 truncate"
+                  className="max-w-[170px] px-2.5 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs text-white focus:outline-none focus:border-red-500 truncate"
                 >
                   {allSongs.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -446,7 +446,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsPickerOpen(true)}
-                  className="px-5 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs rounded-lg flex items-center gap-2 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+                  className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg flex items-center gap-2 shadow-lg shadow-red-600/20 active:scale-95 transition"
                 >
                   <ListPlus className="w-4 h-4 stroke-[2.5]" />
                   <span>Escolher Músicas da Biblioteca</span>
@@ -490,7 +490,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+              className="px-5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-red-600/20 active:scale-95 transition"
             >
               <Save className="w-4 h-4" /> Salvar Ensaio
             </button>

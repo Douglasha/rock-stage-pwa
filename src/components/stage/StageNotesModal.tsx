@@ -45,7 +45,7 @@ export const StageNotesModal: React.FC<StageNotesModalProps> = ({
         {/* Cabeçalho do modal */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-950">
           <div className="flex items-center gap-2">
-            <FileText className="w-5 h-5 text-yellow-400" />
+            <FileText className="w-5 h-5 text-red-500" />
             <div>
               <h3 className="font-black text-base uppercase">{song.title}</h3>
               <p className="text-xs text-zinc-400">Anotações técnicas de palco</p>
@@ -81,7 +81,7 @@ export const StageNotesModal: React.FC<StageNotesModalProps> = ({
             onClick={() => setSelectedInstrument('all')}
             className={`px-3 py-1.5 rounded-full font-bold uppercase transition flex-shrink-0 ${
               selectedInstrument === 'all'
-                ? 'bg-yellow-400 text-black'
+                ? 'bg-red-600 text-white'
                 : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
             }`}
           >
@@ -93,7 +93,7 @@ export const StageNotesModal: React.FC<StageNotesModalProps> = ({
               onClick={() => setSelectedInstrument(inst)}
               className={`px-3 py-1.5 rounded-full font-bold uppercase transition flex-shrink-0 ${
                 selectedInstrument === inst
-                  ? 'bg-yellow-400 text-black'
+                  ? 'bg-red-600 text-white'
                   : 'bg-zinc-900 text-zinc-400 border border-zinc-800'
               }`}
             >
@@ -120,7 +120,7 @@ export const StageNotesModal: React.FC<StageNotesModalProps> = ({
                   key={note.id}
                   className="bg-zinc-950 border border-zinc-800 p-3.5 rounded-lg space-y-1"
                 >
-                  <div className="flex items-center gap-2 text-xs font-bold text-yellow-400 uppercase tracking-wide">
+                  <div className="flex items-center gap-2 text-xs font-bold text-red-500 uppercase tracking-wide">
                     {info.icon}
                     <span>{info.label}</span>
                   </div>

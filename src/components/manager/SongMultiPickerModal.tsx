@@ -121,7 +121,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
         {/* Topo do Modal */}
         <div className="p-4 border-b border-zinc-800 bg-zinc-900/60 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ListPlus className="w-5 h-5 text-yellow-400" />
+            <ListPlus className="w-5 h-5 text-red-500" />
             <div>
               <h2 className="text-base sm:text-lg font-black uppercase tracking-wider">
                 Selecionar Músicas para o Repertório
@@ -152,7 +152,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Buscar por título, artista ou tom..."
-                className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-yellow-400 font-sans"
+                className="w-full bg-zinc-900 border border-zinc-700/80 rounded-lg pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-red-500 font-sans"
               />
               {searchTerm && (
                 <button
@@ -172,7 +172,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
               <select
                 value={targetBlock}
                 onChange={(e) => setTargetBlock(e.target.value)}
-                className="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs font-bold text-yellow-400 focus:outline-none focus:border-yellow-400"
+                className="px-3 py-2 bg-zinc-900 border border-zinc-700 rounded-lg text-xs font-bold text-red-500 focus:outline-none focus:border-red-500"
               >
                 {SET_BLOCKS.map((b) => (
                   <option key={b} value={b}>
@@ -209,7 +209,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
                 type="checkbox"
                 checked={hideAlreadyAdded}
                 onChange={(e) => setHideAlreadyAdded(e.target.checked)}
-                className="rounded bg-zinc-900 border-zinc-700 text-yellow-400 focus:ring-0 cursor-pointer"
+                className="rounded bg-zinc-900 border-zinc-700 text-red-500 focus:ring-0 cursor-pointer"
               />
               <span>Ocultar músicas já no repertório</span>
             </label>
@@ -235,7 +235,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
                   onClick={() => handleToggleSelect(song.id)}
                   className={`p-2.5 sm:p-3 rounded-xl cursor-pointer transition flex items-center justify-between gap-3 border active:scale-[0.99] ${
                     isSelected
-                      ? 'bg-yellow-500/10 border-yellow-500/80 text-white shadow-sm shadow-yellow-500/5'
+                      ? 'bg-red-600/10 border-red-600/80 text-white shadow-sm shadow-red-600/5'
                       : 'bg-zinc-900/40 border-zinc-800/60 hover:bg-zinc-900 hover:border-zinc-700 text-zinc-300'
                   }`}
                 >
@@ -243,10 +243,10 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
                     <button
                       type="button"
                       aria-label={isSelected ? 'Desmarcar' : 'Marcar'}
-                      className="flex-shrink-0 text-yellow-400 hover:text-yellow-300 transition"
+                      className="flex-shrink-0 text-red-500 hover:text-red-300 transition"
                     >
                       {isSelected ? (
-                        <CheckSquare className="w-5 h-5 fill-yellow-400 text-black stroke-[2.5]" />
+                        <CheckSquare className="w-5 h-5 fill-red-600 text-white stroke-[2.5]" />
                       ) : (
                         <Square className="w-5 h-5 text-zinc-600" />
                       )}
@@ -271,7 +271,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
 
                   <div className="flex items-center gap-2 flex-shrink-0">
                     {song.key && (
-                      <span className="bg-zinc-900 border border-zinc-700 text-yellow-400 font-black text-xs px-2 py-0.5 rounded">
+                      <span className="bg-zinc-900 border border-zinc-700 text-red-500 font-black text-xs px-2 py-0.5 rounded">
                         {song.key}
                       </span>
                     )}
@@ -297,7 +297,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
         <div className="p-4 border-t border-zinc-800 bg-zinc-900/70 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="text-xs font-mono text-zinc-400 w-full sm:w-auto text-center sm:text-left">
             {selectedIds.length > 0 ? (
-              <span className="text-yellow-400 font-bold">
+              <span className="text-red-500 font-bold">
                 ✓ {selectedIds.length} música(s) selecionada(s)
               </span>
             ) : (
@@ -317,7 +317,7 @@ export const SongMultiPickerModal: React.FC<SongMultiPickerModalProps> = ({
               type="button"
               onClick={handleConfirm}
               disabled={selectedIds.length === 0}
-              className="flex-1 sm:flex-initial px-5 py-2 bg-yellow-400 hover:bg-yellow-300 disabled:opacity-40 disabled:pointer-events-none text-black font-black uppercase text-xs sm:text-sm rounded-lg flex items-center justify-center gap-1.5 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+              className="flex-1 sm:flex-initial px-5 py-2 bg-red-600 hover:bg-red-500 disabled:opacity-40 disabled:pointer-events-none text-white font-black uppercase text-xs sm:text-sm rounded-lg flex items-center justify-center gap-1.5 shadow-lg shadow-red-600/20 active:scale-95 transition"
             >
               <ListPlus className="w-4 h-4 stroke-[2.5]" />
               <span>

@@ -23,7 +23,7 @@ export const PendingApprovalScreen: React.FC<PendingApprovalScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-screen bg-black text-white flex flex-col items-center justify-center p-4 selection:bg-yellow-500 selection:text-black">
+    <div className="min-h-screen w-screen bg-black text-white flex flex-col items-center justify-center p-4 selection:bg-red-600 selection:text-white">
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl p-6 sm:p-8 text-center space-y-6">
         {/* Ícone */}
         <div className="inline-flex items-center justify-center w-16 h-16 rounded-full border shadow-xl mx-auto transition">
@@ -32,7 +32,7 @@ export const PendingApprovalScreen: React.FC<PendingApprovalScreenProps> = ({
               <ShieldX className="w-8 h-8" />
             </div>
           ) : (
-            <div className="w-full h-full rounded-full bg-yellow-400/10 border border-yellow-500/30 flex items-center justify-center text-yellow-400">
+            <div className="w-full h-full rounded-full bg-amber-400/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
               <Clock className="w-8 h-8 animate-pulse" />
             </div>
           )}
@@ -62,7 +62,7 @@ export const PendingApprovalScreen: React.FC<PendingApprovalScreenProps> = ({
           </div>
           <div className="flex justify-between">
             <span className="text-zinc-500 uppercase">Instrumento:</span>
-            <span className="text-yellow-400 font-bold uppercase">{currentProfile.instrument}</span>
+            <span className="text-red-400 font-bold uppercase">{currentProfile.instrument}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-zinc-500 uppercase">Status Atual:</span>
@@ -70,7 +70,7 @@ export const PendingApprovalScreen: React.FC<PendingApprovalScreenProps> = ({
               className={`font-black uppercase px-2 py-0.5 rounded text-[10px] ${
                 isBlocked
                   ? 'bg-red-950 text-red-400 border border-red-800'
-                  : 'bg-yellow-950 text-yellow-400 border border-yellow-800'
+                  : 'bg-amber-950 text-amber-400 border border-amber-800'
               }`}
             >
               {isBlocked ? 'BLOQUEADO' : 'PENDENTE'}
@@ -84,7 +84,7 @@ export const PendingApprovalScreen: React.FC<PendingApprovalScreenProps> = ({
             <button
               onClick={handleCheck}
               disabled={checking}
-              className="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider text-xs rounded-xl shadow-lg shadow-yellow-400/20 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider text-xs rounded-xl shadow-lg shadow-red-600/20 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <RefreshCw className={`w-4 h-4 ${checking ? 'animate-spin' : ''}`} />
               <span>{checking ? 'Verificando...' : 'Verificar Aprovação Novamente'}</span>

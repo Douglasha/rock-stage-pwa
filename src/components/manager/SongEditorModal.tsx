@@ -132,7 +132,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
         {/* Topo do Modal */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-900/40">
           <div className="flex items-center gap-2">
-            <Music className="w-5 h-5 text-yellow-400" />
+            <Music className="w-5 h-5 text-red-500" />
             <h2 className="text-lg font-black uppercase tracking-wide">
               {songToEdit ? 'Editar Música' : 'Nova Música para o Repertório'}
             </h2>
@@ -145,7 +145,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                   onClose();
                   onPlayStandaloneSong(songToEdit);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase text-xs rounded-lg active:scale-95 transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg active:scale-95 transition"
                 title="Abrir esta música no Modo Palco Avulso"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
@@ -176,7 +176,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="ex: Highway to Hell"
                 required
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm font-bold"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm font-bold"
               />
             </div>
             <div>
@@ -189,7 +189,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                 onChange={(e) => setArtist(e.target.value)}
                 placeholder="ex: AC/DC"
                 required
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm"
               />
             </div>
           </div>
@@ -197,13 +197,13 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
           {/* Linha 2: Tom, BPM, Duração */}
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-bold text-yellow-400 uppercase mb-1">
+              <label className="block text-xs font-bold text-red-500 uppercase mb-1">
                 Tom (Key)
               </label>
               <select
                 value={key}
                 onChange={(e) => setKey(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-yellow-400 font-bold focus:outline-none focus:border-yellow-400 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-red-500 font-bold focus:outline-none focus:border-red-500 text-sm"
               >
                 {COMMON_KEYS.map((k) => (
                   <option key={k} value={k}>
@@ -222,7 +222,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                 onChange={(e) => setBpm(Number(e.target.value))}
                 min={30}
                 max={300}
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-cyan-300 font-mono focus:outline-none focus:border-yellow-400 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-cyan-300 font-mono focus:outline-none focus:border-red-500 text-sm"
               />
             </div>
             <div>
@@ -234,7 +234,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                 value={durationMin}
                 onChange={(e) => setDurationMin(e.target.value)}
                 placeholder="3:45"
-                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-yellow-400 text-sm"
+                className="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono focus:outline-none focus:border-red-500 text-sm"
               />
             </div>
           </div>
@@ -248,7 +248,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
               <button
                 type="button"
                 onClick={() => setPreviewMode(!previewMode)}
-                className="flex items-center gap-1 text-xs font-bold text-yellow-400 hover:text-yellow-300 bg-zinc-900 border border-zinc-800 px-2 py-1 rounded"
+                className="flex items-center gap-1 text-xs font-bold text-red-500 hover:text-red-300 bg-zinc-900 border border-zinc-800 px-2 py-1 rounded"
               >
                 {previewMode ? <Edit3 className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 <span>{previewMode ? 'Editar Texto' : 'Pré-visualizar no Palco'}</span>
@@ -267,7 +267,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                         key={i}
                         className={`inline-block px-2.5 py-0.5 rounded text-xs font-black uppercase my-1 border ${
                           isChorus
-                            ? 'bg-yellow-400 text-black border-yellow-300'
+                            ? 'bg-red-600 text-white border-red-400'
                             : isSolo
                             ? 'bg-cyan-500 text-black border-cyan-400'
                             : 'bg-zinc-800 text-zinc-200 border-zinc-700'
@@ -298,7 +298,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                 onChange={(e) => setLyrics(e.target.value)}
                 rows={10}
                 placeholder="Cole aqui a letra da música com seções entre colchetes..."
-                className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono text-sm leading-relaxed focus:outline-none focus:border-yellow-400"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white font-mono text-sm leading-relaxed focus:outline-none focus:border-red-500"
               />
             )}
           </div>
@@ -318,7 +318,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                     className="flex items-center justify-between p-2 rounded bg-zinc-900 border border-zinc-800 text-xs"
                   >
                     <div>
-                      <span className="font-bold text-yellow-400 uppercase mr-2">
+                      <span className="font-bold text-red-500 uppercase mr-2">
                         [{n.instrument}]:
                       </span>
                       <span className="text-zinc-200">{n.content}</span>
@@ -339,7 +339,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                 <select
                   value={newNoteInstrument}
                   onChange={(e) => setNewNoteInstrument(e.target.value as InstrumentType)}
-                  className="px-2.5 py-1.5 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-yellow-400"
+                  className="px-2.5 py-1.5 rounded bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 focus:outline-none focus:border-red-500"
                 >
                   <option value="guitar_1">Guitarra 1</option>
                   <option value="guitar_2">Guitarra 2</option>
@@ -355,7 +355,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                   value={newNoteContent}
                   onChange={(e) => setNewNoteContent(e.target.value)}
                   placeholder="ex: Afinar meio tom, ligar chorus no refrão..."
-                  className="flex-1 px-3 py-1.5 rounded bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-yellow-400"
+                  className="flex-1 px-3 py-1.5 rounded bg-zinc-900 border border-zinc-800 text-xs text-white focus:outline-none focus:border-red-500"
                 />
 
                 <button
@@ -380,7 +380,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-yellow-400 hover:bg-yellow-300 text-black rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-yellow-500/20 active:scale-95 transition"
+              className="px-5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-lg text-sm font-black uppercase flex items-center gap-1.5 shadow-lg shadow-red-600/20 active:scale-95 transition"
             >
               <Save className="w-4 h-4" /> Salvar Música
             </button>

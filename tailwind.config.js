@@ -14,7 +14,7 @@ export default {
           surfaceHover: '#171922',
           border: '#272935',
           textMuted: '#9ca3af',
-          accent: '#eab308', // High visibility amber/gold for stage lighting
+          accent: '#dc2626', // Delta Brothers crimson red
           cyan: '#06b6d4',
           green: '#22c55e',
           red: '#ef4444',

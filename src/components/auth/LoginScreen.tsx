@@ -66,11 +66,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   }, []);
 
   const instrumentIcons: Record<InstrumentType, React.ReactNode> = {
-    guitar_1: <Guitar className="w-5 h-5 text-yellow-400" />,
+    guitar_1: <Guitar className="w-5 h-5 text-red-500" />,
     guitar_2: <Guitar className="w-5 h-5 text-amber-500" />,
     bass: <Guitar className="w-5 h-5 text-cyan-400" />,
     drums: <Drum className="w-5 h-5 text-rose-400" />,
-    vocals: <Mic className="w-5 h-5 text-yellow-300" />,
+    vocals: <Mic className="w-5 h-5 text-red-400" />,
     keys: <Zap className="w-5 h-5 text-purple-400" />,
     general: <UserCheck className="w-5 h-5 text-zinc-400" />
   };
@@ -135,7 +135,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   };
 
   return (
-    <div className="h-screen w-full bg-black text-white flex flex-col items-center justify-center p-4 overflow-y-auto selection:bg-yellow-500 selection:text-black">
+    <div className="h-screen w-full bg-black text-white flex flex-col items-center justify-center p-4 overflow-y-auto selection:bg-red-600 selection:text-white">
       {/* Card Principal */}
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
         {/* Cabeçalho */}
@@ -159,7 +159,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               </>
             ) : (
               <>
-                <WifiOff className="w-3 h-3 text-yellow-400" />
+                <WifiOff className="w-3 h-3 text-red-500" />
                 <span className="text-zinc-400">Armazenamento Local (Dexie)</span>
               </>
             )}
@@ -172,7 +172,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             onClick={() => setTab('login')}
             className={`flex-1 py-3 text-center border-b-2 transition ${
               tab === 'login'
-                ? 'border-yellow-400 text-yellow-400 bg-yellow-400/5'
+                ? 'border-red-500 text-red-500 bg-red-600/5'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -182,7 +182,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             onClick={() => setTab('register')}
             className={`flex-1 py-3 text-center border-b-2 transition ${
               tab === 'register'
-                ? 'border-yellow-400 text-yellow-400 bg-yellow-400/5'
+                ? 'border-red-500 text-red-500 bg-red-600/5'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -192,7 +192,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             onClick={() => setTab('quick')}
             className={`flex-1 py-3 text-center border-b-2 transition ${
               tab === 'quick'
-                ? 'border-yellow-400 text-yellow-400 bg-yellow-400/5'
+                ? 'border-red-500 text-red-500 bg-red-600/5'
                 : 'border-transparent text-zinc-400 hover:text-white'
             }`}
           >
@@ -222,7 +222,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="ex: vocalista@banda.com ou douglas@banda.com"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-yellow-400 text-sm font-sans"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm font-sans"
                   required
                 />
               </div>
@@ -236,7 +236,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-yellow-400 text-sm font-sans"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm font-sans"
                   required
                 />
               </div>
@@ -244,7 +244,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider rounded-xl shadow-lg shadow-yellow-400/20 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider rounded-xl shadow-lg shadow-red-600/20 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <LogIn className="w-4 h-4" />
                 {submitting ? 'Entrando...' : 'Entrar no Aplicativo'}
@@ -254,9 +254,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setTab('register')}
-                  className="text-xs text-zinc-400 hover:text-yellow-400 transition"
+                  className="text-xs text-zinc-400 hover:text-red-400 transition"
                 >
-                  Novo na banda? <strong className="text-yellow-400 underline">Crie sua conta aqui</strong>
+                  Novo na banda? <strong className="text-red-500 underline">Crie sua conta aqui</strong>
                 </button>
               </div>
             </form>
@@ -274,7 +274,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="ex: Douglas, Slash, Bruce"
-                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-yellow-400 text-sm"
+                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm"
                   required
                 />
               </div>
@@ -286,7 +286,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 <select
                   value={instrument}
                   onChange={(e) => setInstrument(e.target.value as InstrumentType)}
-                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-yellow-400 text-sm"
+                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm"
                 >
                   <option value="vocals">Voz Principal / Vocalista</option>
                   <option value="guitar_1">Guitarra Solo (G1)</option>
@@ -307,7 +307,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={bandName}
                   onChange={(e) => setBandName(e.target.value)}
                   placeholder="Nome da sua banda"
-                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-yellow-400 text-sm"
+                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm"
                   required
                 />
               </div>
@@ -321,7 +321,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="email@banda.com"
-                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-yellow-400 text-sm"
+                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm"
                   required
                 />
               </div>
@@ -335,7 +335,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Mínimo 6 caracteres"
-                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-yellow-400 text-sm"
+                  className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm"
                   required
                   minLength={6}
                 />
@@ -344,7 +344,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider rounded-xl shadow-lg shadow-yellow-400/20 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider rounded-xl shadow-lg shadow-red-600/20 active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <UserPlus className="w-4 h-4" />
                 {submitting ? 'Cadastrando...' : 'Criar Perfil na Banda'}
@@ -354,9 +354,9 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                 <button
                   type="button"
                   onClick={() => setTab('login')}
-                  className="text-xs text-zinc-400 hover:text-yellow-400 transition"
+                  className="text-xs text-zinc-400 hover:text-red-400 transition"
                 >
-                  Já tem uma conta? <strong className="text-yellow-400 underline">Faça login</strong>
+                  Já tem uma conta? <strong className="text-red-500 underline">Faça login</strong>
                 </button>
               </div>
             </form>
@@ -381,25 +381,25 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                       <button
                         key={p.id}
                         onClick={() => handleQuickSelect(p)}
-                        className="flex items-center justify-between p-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/90 border border-zinc-800 hover:border-yellow-500/60 transition active:scale-[0.98] text-left group"
+                        className="flex items-center justify-between p-3 rounded-xl bg-zinc-900 hover:bg-zinc-800/90 border border-zinc-800 hover:border-red-500/60 transition active:scale-[0.98] text-left group"
                       >
                         <div className="flex items-center gap-3">
                           <div className="p-2 rounded-lg bg-black border border-zinc-800 group-hover:border-zinc-700">
-                            {instrumentIcons[p.instrument] || <UserCheck className="w-5 h-5 text-yellow-400" />}
+                            {instrumentIcons[p.instrument] || <UserCheck className="w-5 h-5 text-red-500" />}
                           </div>
                           <div>
-                            <div className="font-bold text-sm text-white group-hover:text-yellow-400 transition">
+                            <div className="font-bold text-sm text-white group-hover:text-red-400 transition">
                               {p.name}
                             </div>
                             <div className="text-[11px] text-zinc-400 font-mono">
                               {instrumentLabels[p.instrument] || p.instrument} •{' '}
-                              <span className={p.role === 'admin' ? 'text-yellow-400 font-bold' : ''}>
+                              <span className={p.role === 'admin' ? 'text-red-500 font-bold' : ''}>
                                 {p.role === 'admin' ? 'ADMIN' : 'MEMBRO'}
                               </span>
                             </div>
                           </div>
                         </div>
-                        <span className="text-xs font-mono font-bold text-yellow-400 group-hover:translate-x-0.5 transition">
+                        <span className="text-xs font-mono font-bold text-red-500 group-hover:translate-x-0.5 transition">
                           Entrar →
                         </span>
                       </button>
@@ -412,7 +412,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-900 border border-zinc-800">
                     <div className="flex items-center gap-3">
                       <div className="p-2 rounded-lg bg-black border border-zinc-800">
-                        {instrumentIcons[selectedQuickProfile.instrument] || <UserCheck className="w-5 h-5 text-yellow-400" />}
+                        {instrumentIcons[selectedQuickProfile.instrument] || <UserCheck className="w-5 h-5 text-red-500" />}
                       </div>
                       <div>
                         <div className="font-bold text-sm text-white">
@@ -426,7 +426,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <button
                       type="button"
                       onClick={() => setSelectedQuickProfile(null)}
-                      className="flex items-center gap-1 text-xs font-bold text-zinc-400 hover:text-yellow-400 transition px-2 py-1 rounded bg-black/40 border border-zinc-800"
+                      className="flex items-center gap-1 text-xs font-bold text-zinc-400 hover:text-red-400 transition px-2 py-1 rounded bg-black/40 border border-zinc-800"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Trocar</span>
@@ -452,7 +452,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                         placeholder="Sua senha de acesso"
                         autoFocus
                         required
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-yellow-400 text-sm pr-10"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm pr-10"
                       />
                       <button
                         type="button"
@@ -476,7 +476,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                     <button
                       type="submit"
                       disabled={submitting || !quickPassword}
-                      className="flex-1 py-2.5 bg-yellow-400 hover:bg-yellow-300 text-black font-black uppercase tracking-wider text-xs rounded-xl shadow-lg shadow-yellow-500/20 active:scale-95 transition disabled:opacity-50 flex items-center justify-center gap-1.5"
+                      className="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider text-xs rounded-xl shadow-lg shadow-red-600/20 active:scale-95 transition disabled:opacity-50 flex items-center justify-center gap-1.5"
                     >
                       <KeyRound className="w-3.5 h-3.5" />
                       <span>{submitting ? 'Entrando...' : 'Confirmar & Entrar'}</span>
