@@ -5,7 +5,6 @@ import {
   Users,
   Play,
   LogOut,
-  Flame,
   Guitar,
   Mic,
   Drum,
@@ -52,21 +51,22 @@ export const ManagerLayout: React.FC<ManagerLayoutProps> = ({
       <header className="bg-zinc-950 border-b border-zinc-800 px-4 py-3 select-none flex-shrink-0">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Logo e Nome da Banda */}
-          <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-yellow-400/10 border border-yellow-500/30 text-yellow-400">
-              <Flame className="w-5 h-5 fill-current" />
-            </div>
-            <div>
-              <h1 className="text-base font-black uppercase tracking-wider text-white flex items-center gap-2">
-                Delta Brothers
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400">
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo-dark.png"
+              alt="Delta Brothers"
+              className="h-10 sm:h-11 w-auto object-contain select-none flex-shrink-0"
+            />
+            <div className="border-l border-zinc-800 pl-3">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400 uppercase tracking-wider">
                   GERENCIADOR
                 </span>
-              </h1>
+              </div>
               {currentProfile && (
-                <div className="flex items-center gap-1.5 text-xs text-zinc-400">
+                <div className="flex items-center gap-1.5 text-xs text-zinc-300 mt-1">
                   {instrumentIcons[currentProfile.instrument]}
-                  <span>{currentProfile.name}</span>
+                  <span className="font-semibold">{currentProfile.name}</span>
                 </div>
               )}
             </div>

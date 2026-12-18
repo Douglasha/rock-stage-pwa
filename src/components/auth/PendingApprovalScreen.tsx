@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, ShieldX, RefreshCw, LogOut, Flame } from 'lucide-react';
+import { Clock, ShieldX, RefreshCw, LogOut } from 'lucide-react';
 import type { MemberProfile } from '../../types';
 
 interface PendingApprovalScreenProps {
@@ -100,8 +100,12 @@ export const PendingApprovalScreen: React.FC<PendingApprovalScreenProps> = ({
           </button>
         </div>
 
-        <div className="flex items-center justify-center gap-1 text-[11px] text-zinc-500 font-mono">
-          <Flame className="w-3.5 h-3.5 text-yellow-500" />
+        <div className="flex items-center justify-center gap-2 text-[11px] text-zinc-500 font-mono">
+          <img
+            src="/icon-d-dark.png"
+            alt="Delta Brothers"
+            className="h-5 w-auto object-contain"
+          />
           <span>Delta Brothers - Modo Palco</span>
         </div>
       </div>

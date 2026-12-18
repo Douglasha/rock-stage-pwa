@@ -7,7 +7,7 @@ import { LoginScreen } from './components/auth/LoginScreen';
 import { PendingApprovalScreen } from './components/auth/PendingApprovalScreen';
 import { useAuth } from './hooks/useAuth';
 import type { ActiveStageSong, Setlist, AppViewMode, MemberProfile, Song, SetlistItem } from './types';
-import { Flame, WifiOff } from 'lucide-react';
+import { WifiOff } from 'lucide-react';
 
 export function App() {
   const {
@@ -155,12 +155,16 @@ export function App() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center h-screen w-screen bg-black text-white font-mono gap-4 select-none">
-        <Flame className="w-12 h-12 text-yellow-400 animate-bounce" />
-        <div className="text-xl font-black uppercase tracking-widest text-zinc-100">
-          Carregando Delta Brothers...
+      <div className="flex flex-col items-center justify-center h-screen w-screen bg-black text-white font-mono gap-4 select-none px-6">
+        <img
+          src="/logo-dark.png"
+          alt="Delta Brothers"
+          className="h-24 sm:h-28 w-auto object-contain animate-pulse"
+        />
+        <div className="text-sm sm:text-base font-black uppercase tracking-widest text-zinc-200">
+          Carregando...
         </div>
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-zinc-500 text-center">
           Sincronizando armazenamento local Dexie.js (Offline First)
         </div>
       </div>
@@ -208,7 +212,11 @@ export function App() {
   if (songs.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-screen w-screen bg-black text-white p-6 text-center select-none font-mono">
-        <Flame className="w-12 h-12 text-yellow-500 mb-4" />
+        <img
+          src="/icon-d-dark.png"
+          alt="Delta Brothers"
+          className="h-16 w-auto object-contain mb-4"
+        />
         <h2 className="text-2xl font-black uppercase mb-2">Setlist Vazio</h2>
         <p className="text-zinc-400 max-w-md text-sm mb-6">
           O setlist ativo não possui músicas vinculadas no momento. Abra o Gerenciador de Repertórios para adicionar músicas ao setlist.

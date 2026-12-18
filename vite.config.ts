@@ -7,10 +7,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icon.svg'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'logo-dark.png', 'icon-d-dark.png'],
       manifest: {
         name: 'Delta Brothers - Modo Palco',
-        short_name: 'DeltaBrothers',
+        short_name: 'Delta Brothers',
         description: 'PWA oficial da banda Delta Brothers: letras, cifras e setlist offline',
         theme_color: '#000000',
         background_color: '#000000',
@@ -18,14 +18,16 @@ export default defineConfig({
         orientation: 'any',
         icons: [
           {
-            src: 'pwa-192x192.svg',
+            src: 'pwa-192x192.png',
             sizes: '192x192',
-            type: 'image/svg+xml'
+            type: 'image/png',
+            purpose: 'any'
           },
           {
-            src: 'pwa-512x512.svg',
+            src: 'pwa-512x512.png',
             sizes: '512x512',
-            type: 'image/svg+xml'
+            type: 'image/png',
+            purpose: 'any maskable'
           }
         ]
       },

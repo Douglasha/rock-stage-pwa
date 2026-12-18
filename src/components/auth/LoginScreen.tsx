@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Flame,
   Guitar,
   Mic,
   Drum,
@@ -141,12 +140,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
         {/* Cabeçalho */}
         <div className="p-6 text-center border-b border-zinc-800/80 bg-zinc-900/30 relative">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-yellow-400/10 border border-yellow-500/30 text-yellow-400 mb-3 shadow-lg shadow-yellow-500/10">
-            <Flame className="w-8 h-8 fill-current" />
-          </div>
-          <h1 className="text-2xl font-black uppercase tracking-wider text-white">
-            Delta Brothers
-          </h1>
+          <img
+            src="/logo-dark.png"
+            alt="Delta Brothers"
+            className="h-20 sm:h-24 w-auto mx-auto object-contain mb-2 select-none"
+          />
+          <h1 className="sr-only">Delta Brothers</h1>
           <p className="text-xs text-zinc-400 mt-1">
             Repertório ao vivo, cifras e letras sem dead air
           </p>
