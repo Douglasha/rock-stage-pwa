@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'logo-dark.png', 'icon-d-dark.png'],
+      includeAssets: ['favicon.png', 'apple-touch-icon.png', 'logo-dark.png', 'icon-d-dark.png', 'logo-light.png', 'icon-d-light.png'],
       manifest: {
         name: 'Delta Brothers - Modo Palco',
         short_name: 'Delta Brothers',

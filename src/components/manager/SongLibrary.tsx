@@ -224,7 +224,7 @@ export const SongLibrary: React.FC<SongLibraryProps> = ({ onPlayStandaloneSong }
       )}
 
       {/* Lista de Músicas */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
         {filteredSongs.length === 0 ? (
           <div className="col-span-full py-12 text-center text-zinc-500 font-mono text-sm">
             Nenhuma música encontrada com os filtros selecionados.

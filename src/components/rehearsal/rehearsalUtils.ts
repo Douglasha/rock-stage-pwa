@@ -7,8 +7,10 @@ import type {
 
 export const INSTRUMENT_LABELS: Record<InstrumentType, string> = {
   vocals: 'Voz',
+  backing_vocals: 'Backing Vocal',
   guitar_1: 'Guitarra 1',
   guitar_2: 'Guitarra 2',
+  acoustic_guitar: 'Violão',
   bass: 'Baixo',
   drums: 'Bateria',
   keys: 'Teclado',
@@ -153,12 +155,14 @@ export function computeSongReadiness(
   // Ordena deixando quem tem menor progresso (e participa) em destaque visual coerente, ou por instrumento
   const instrumentOrder: Record<InstrumentType, number> = {
     vocals: 1,
-    guitar_1: 2,
-    guitar_2: 3,
-    bass: 4,
-    drums: 5,
-    keys: 6,
-    general: 7
+    backing_vocals: 2,
+    guitar_1: 3,
+    guitar_2: 4,
+    acoustic_guitar: 5,
+    bass: 6,
+    drums: 7,
+    keys: 8,
+    general: 9
   };
   rows.sort((a, b) => {
     if (a.notApplicable !== b.notApplicable) return a.notApplicable ? 1 : -1;

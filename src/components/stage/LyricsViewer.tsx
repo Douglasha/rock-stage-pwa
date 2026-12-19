@@ -60,7 +60,7 @@ export const LyricsViewer: React.FC<LyricsViewerProps> = ({
   return (
     <div
       ref={containerRef}
-      className="flex-1 overflow-y-auto bg-black text-white px-4 md:px-8 py-6 select-none touch-pan-y scroll-smooth"
+      className="stage-lyrics-surface flex-1 overflow-y-auto bg-black text-white px-4 md:px-8 py-6 select-none touch-pan-y scroll-smooth"
       style={{
         WebkitOverflowScrolling: 'touch',
       }}

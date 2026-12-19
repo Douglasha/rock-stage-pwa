@@ -186,7 +186,7 @@ export const SongStudyModal: React.FC<SongStudyModalProps> = ({
         }}
       />
 
-      <div className="relative w-full max-w-5xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl z-10 flex flex-col max-h-[94vh] overflow-hidden text-white">
+      <div className="relative w-full max-w-6xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl z-10 flex flex-col max-h-[94vh] overflow-hidden text-white">
         {/* Topo */}
         <div className="flex items-center justify-between gap-2 p-4 border-b border-zinc-800 bg-zinc-900/50">
           <div className="min-w-0">

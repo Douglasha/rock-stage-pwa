@@ -128,7 +128,7 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-3xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl z-10 flex flex-col max-h-[90vh] overflow-hidden text-white">
+      <div className="relative w-full max-w-5xl bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl z-10 flex flex-col max-h-[92vh] overflow-hidden text-white">
         {/* Topo do Modal */}
         <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-900/40">
           <div className="flex items-center gap-2">
@@ -343,9 +343,11 @@ export const SongEditorModal: React.FC<SongEditorModalProps> = ({
                 >
                   <option value="guitar_1">Guitarra 1</option>
                   <option value="guitar_2">Guitarra 2</option>
+                  <option value="acoustic_guitar">Violão</option>
                   <option value="bass">Baixo</option>
                   <option value="drums">Bateria</option>
-                  <option value="vocals">Voz</option>
+                  <option value="vocals">Voz Principal</option>
+                  <option value="backing_vocals">Backing Vocal</option>
                   <option value="keys">Teclado</option>
                   <option value="general">Geral</option>
                 </select>

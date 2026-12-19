@@ -22,9 +22,12 @@ export const StageNotesModal: React.FC<StageNotesModalProps> = ({
   const instrumentLabels: Record<string, { label: string; icon: React.ReactNode }> = {
     guitar_1: { label: 'Guitarra 1', icon: <Guitar className="w-4 h-4" /> },
     guitar_2: { label: 'Guitarra 2', icon: <Guitar className="w-4 h-4" /> },
+    acoustic_guitar: { label: 'Violão', icon: <Guitar className="w-4 h-4" /> },
     bass: { label: 'Contrabaixo', icon: <Guitar className="w-4 h-4" /> },
     drums: { label: 'Bateria', icon: <Drum className="w-4 h-4" /> },
-    vocals: { label: 'Voz / Backing', icon: <Mic className="w-4 h-4" /> },
+    vocals: { label: 'Voz Principal', icon: <Mic className="w-4 h-4" /> },
+    backing_vocals: { label: 'Backing Vocal', icon: <Mic className="w-4 h-4" /> },
+    keys: { label: 'Teclado', icon: <Guitar className="w-4 h-4" /> },
     general: { label: 'Geral', icon: <FileText className="w-4 h-4" /> }
   };
 

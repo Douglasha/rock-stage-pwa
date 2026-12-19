@@ -8,6 +8,7 @@ import type {
   SongNote,
   ActiveStageSong,
   MemberProfile,
+  InstrumentType,
   UserStatus,
   UserRole,
   Rehearsal,
@@ -805,6 +806,97 @@ export async function adminResetUserPassword(
         error: err.message || 'Falha de comunicação com o Supabase.'
       };
     }
+  }
+
+  return { success: true };
+}
+
+export async function updateOwnProfilePreferences(
+  userId: string,
+  updates: {
+    name: string;
+    instrument: InstrumentType;
+    secondary_instrument: InstrumentType | null;
+  }
+): Promise<{ success: boolean; needsMigration?: boolean; error?: string }> {
+  const cleanSecondary =
+    updates.secondary_instrument && updates.secondary_instrument !== updates.instrument
+      ? updates.secondary_instrument
+      : null;
+
+  const payload = {
+    name: updates.name.trim(),
+    instrument: updates.instrument,
+    secondary_instrument: cleanSecondary
+  };
+
+  if (!payload.name) {
+    return { success: false, error: 'Informe um nome válido.' };
+  }
+
+  // 1. Atualiza no Dexie local imediatamente
+  await db.profiles.update(userId, payload);
+
+  // 2. Sincroniza com o Supabase se configurado
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase
+        .from('profiles')
+        .update(payload)
+        .eq('id', userId);
+
+      if (error) {
+        // Se a coluna secondary_instrument ainda não foi criada no Supabase,
+        // salva name + instrument sem quebrar e sinaliza migration pendente
+        if (
+          error.message?.includes('secondary_instrument') ||
+          error.code === '42703' ||
+          error.code === 'PGRST204'
+        ) {
+          const { error: fallbackErr } = await supabase
+            .from('profiles')
+            .update({ name: payload.name, instrument: payload.instrument })
+            .eq('id', userId);
+          if (fallbackErr) {
+            return { success: false, error: fallbackErr.message };
+          }
+          return { success: true, needsMigration: true };
+        }
+        return { success: false, error: error.message };
+      }
+    } catch (err: any) {
+      return { success: false, error: err?.message || 'Erro ao salvar preferências na nuvem.' };
+    }
+  }
+
+  return { success: true };
+}
+
+export async function changeOwnPassword(
+  userId: string,
+  newPassword: string
+): Promise<{ success: boolean; error?: string }> {
+  if (!newPassword || newPassword.length < 6) {
+    return { success: false, error: 'A nova senha deve ter no mínimo 6 caracteres.' };
+  }
+
+  // 1. Atualiza no Supabase Auth (se configurado)
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) {
+        return { success: false, error: error.message || 'Erro ao alterar senha no Supabase.' };
+      }
+    } catch (err: any) {
+      return { success: false, error: err?.message || 'Falha de comunicação com o Supabase.' };
+    }
+  }
+
+  // 2. Atualiza também no cache local do Dexie (Acesso Rápido / offline)
+  try {
+    await db.profiles.update(userId, { password: newPassword });
+  } catch (err) {
+    console.warn('Aviso ao atualizar senha localmente:', err);
   }
 
   return { success: true };

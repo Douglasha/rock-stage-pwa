@@ -16,6 +16,8 @@ import {
   ArrowLeft
 } from 'lucide-react';
 import { db } from '../../db/database';
+import { BrandLogo } from '../common/BrandLogo';
+import { INSTRUMENT_OPTIONS, formatMemberInstruments } from '../../lib/instruments';
 import type { MemberProfile, InstrumentType } from '../../types';
 
 interface LoginScreenProps {
@@ -68,21 +70,13 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
   const instrumentIcons: Record<InstrumentType, React.ReactNode> = {
     guitar_1: <Guitar className="w-5 h-5 text-red-500" />,
     guitar_2: <Guitar className="w-5 h-5 text-amber-500" />,
+    acoustic_guitar: <Guitar className="w-5 h-5 text-orange-400" />,
     bass: <Guitar className="w-5 h-5 text-cyan-400" />,
     drums: <Drum className="w-5 h-5 text-rose-400" />,
     vocals: <Mic className="w-5 h-5 text-red-400" />,
+    backing_vocals: <Mic className="w-5 h-5 text-pink-400" />,
     keys: <Zap className="w-5 h-5 text-purple-400" />,
     general: <UserCheck className="w-5 h-5 text-zinc-400" />
-  };
-
-  const instrumentLabels: Record<InstrumentType, string> = {
-    guitar_1: 'Guitarra Solo (G1)',
-    guitar_2: 'Guitarra Base (G2)',
-    bass: 'Contrabaixo',
-    drums: 'Bateria',
-    vocals: 'Voz Principal',
-    keys: 'Teclado',
-    general: 'Geral'
   };
 
   const handleQuickSelect = (profile: MemberProfile) => {
@@ -140,9 +134,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <div className="w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden my-auto">
         {/* Cabeçalho */}
         <div className="p-6 text-center border-b border-zinc-800/80 bg-zinc-900/30 relative">
-          <img
-            src="/logo-dark.png"
-            alt="Delta Brothers"
+          <BrandLogo
+            variant="full"
             className="h-20 sm:h-24 w-auto mx-auto object-contain mb-2 select-none"
           />
           <h1 className="sr-only">Delta Brothers</h1>
@@ -179,16 +172,6 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             Login
           </button>
           <button
-            onClick={() => setTab('register')}
-            className={`flex-1 py-3 text-center border-b-2 transition ${
-              tab === 'register'
-                ? 'border-red-500 text-red-500 bg-red-600/5'
-                : 'border-transparent text-zinc-400 hover:text-white'
-            }`}
-          >
-            Cadastrar
-          </button>
-          <button
             onClick={() => setTab('quick')}
             className={`flex-1 py-3 text-center border-b-2 transition ${
               tab === 'quick'
@@ -221,7 +204,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ex: vocalista@banda.com ou douglas@banda.com"
+                  placeholder="seuemail@banda.com"
                   className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm font-sans"
                   required
                 />
@@ -273,7 +256,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="ex: Douglas, Slash, Bruce"
+                  placeholder="Digite seu nome"
                   className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white placeholder:text-zinc-600 focus:outline-none focus:border-red-500 text-sm"
                   required
                 />
@@ -288,13 +271,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                   onChange={(e) => setInstrument(e.target.value as InstrumentType)}
                   className="w-full px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-white focus:outline-none focus:border-red-500 text-sm"
                 >
-                  <option value="vocals">Voz Principal / Vocalista</option>
-                  <option value="guitar_1">Guitarra Solo (G1)</option>
-                  <option value="guitar_2">Guitarra Base (G2)</option>
-                  <option value="bass">Contrabaixo</option>
-                  <option value="drums">Bateria</option>
-                  <option value="keys">Teclado</option>
-                  <option value="general">Outro / Geral</option>
+                  {INSTRUMENT_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -392,7 +373,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                               {p.name}
                             </div>
                             <div className="text-[11px] text-zinc-400 font-mono">
-                              {instrumentLabels[p.instrument] || p.instrument} •{' '}
+                              {formatMemberInstruments(p.instrument, p.secondary_instrument)} •{' '}
                               <span className={p.role === 'admin' ? 'text-red-500 font-bold' : ''}>
                                 {p.role === 'admin' ? 'ADMIN' : 'MEMBRO'}
                               </span>

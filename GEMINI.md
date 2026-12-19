@@ -41,4 +41,15 @@ PWA de alta performance projetado para a banda **Delta Brothers** utilizar ao vi
 ## 🎸 Fluxos Principais
 - **Primeiro Acesso / Login:** O primeiro usuário da banda a se cadastrar assume o papel de Administrador. Os demais entram com status pendente para aprovação pelo Admin.
 - **Modo Palco:** Acesso imediato às músicas com cifras, notas por instrumento e banner de próxima música para eliminar dead air.
-- **Gerenciador:** Criar/editar músicas, organizar setlists de shows e aprovar integrantes.
+- **Gerenciador:** Criar/editar músicas, organizar setlists de shows, planejar ensaios, configurar preferências individuais (tema OLED/Claro, 2ª habilidade, senha) e aprovar integrantes.
+
+---
+
+## 🏷️ Política de Versionamento (SemVer)
+Sempre que uma melhoria, novo recurso ou correção de bug for implementada antes de publicar:
+1. Atualizar `"version"` em `package.json` seguindo SemVer (`MAJOR.MINOR.PATCH`):
+   - **PATCH** (`1.5.x`): correções de bug ou ajustes pequenos;
+   - **MINOR** (`1.x.0`): novas funcionalidades ou melhorias relevantes;
+   - **MAJOR** (`x.0.0`): mudanças estruturais grandes.
+2. Atualizar `APP_VERSION` e adicionar uma nova entrada no topo de `CHANGELOG` em `src/data/changelog.ts` (exibido automaticamente na aba **Sobre**).
+

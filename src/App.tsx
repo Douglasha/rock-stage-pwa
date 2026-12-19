@@ -5,7 +5,9 @@ import { StageView } from './components/stage/StageView';
 import { ManagerLayout } from './components/manager/ManagerLayout';
 import { LoginScreen } from './components/auth/LoginScreen';
 import { PendingApprovalScreen } from './components/auth/PendingApprovalScreen';
+import { BrandLogo } from './components/common/BrandLogo';
 import { useAuth } from './hooks/useAuth';
+import { useTheme } from './hooks/useTheme';
 import type { ActiveStageSong, Setlist, AppViewMode, MemberProfile, Song, SetlistItem } from './types';
 import { WifiOff } from 'lucide-react';
 
@@ -20,6 +22,8 @@ export function App() {
     authError,
     isConfigured: isSupabaseConfigured
   } = useAuth();
+
+  const { theme, setTheme } = useTheme(currentProfile?.id);
 
   const [viewMode, setViewMode] = useState<AppViewMode>(() => {
     return currentProfile ? 'manager' : 'login';
@@ -156,9 +160,8 @@ export function App() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-screen w-screen bg-black text-white font-mono gap-4 select-none px-6">
-        <img
-          src="/logo-dark.png"
-          alt="Delta Brothers"
+        <BrandLogo
+          variant="full"
           className="h-24 sm:h-28 w-auto object-contain animate-pulse"
         />
         <div className="text-sm sm:text-base font-black uppercase tracking-widest text-zinc-200">
@@ -195,11 +198,14 @@ export function App() {
     );
   }
 
-  // 3. PAINEL DE GERENCIAMENTO (SETLISTS, BIBLIOTECA, MÚSICAS, PERMISSÕES)
+  // 3. PAINEL DE GERENCIAMENTO (SETLISTS, ENSAIO, BIBLIOTECA, PREFERÊNCIAS, PERMISSÕES)
   if (viewMode === 'manager') {
     return (
       <ManagerLayout
         currentProfile={currentProfile}
+        theme={theme}
+        onChangeTheme={setTheme}
+        onRefreshProfile={refreshProfile}
         onEnterStage={handleEnterStage}
         onPlayStandaloneSong={handlePlayStandaloneSong}
         onLogout={handleLogout}
@@ -212,9 +218,8 @@ export function App() {
   if (songs.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-screen w-screen bg-black text-white p-6 text-center select-none font-mono">
-        <img
-          src="/icon-d-dark.png"
-          alt="Delta Brothers"
+        <BrandLogo
+          variant="icon"
           className="h-16 w-auto object-contain mb-4"
         />
         <h2 className="text-2xl font-black uppercase mb-2">Setlist Vazio</h2>

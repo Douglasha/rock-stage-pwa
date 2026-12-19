@@ -22,6 +22,7 @@ import {
   deleteUser,
   adminResetUserPassword
 } from '../../db/database';
+import { formatMemberInstruments } from '../../lib/instruments';
 import type { MemberProfile, UserStatus, UserRole, InstrumentType } from '../../types';
 
 interface UserManagementProps {
@@ -151,9 +152,11 @@ export const UserManagement: React.FC<UserManagementProps> = ({ currentAdminId }
   const instrumentIcons: Record<InstrumentType, React.ReactNode> = {
     guitar_1: <Guitar className="w-4 h-4 text-red-500" />,
     guitar_2: <Guitar className="w-4 h-4 text-amber-500" />,
+    acoustic_guitar: <Guitar className="w-4 h-4 text-orange-400" />,
     bass: <Guitar className="w-4 h-4 text-cyan-400" />,
     drums: <Drum className="w-4 h-4 text-rose-400" />,
     vocals: <Mic className="w-4 h-4 text-red-400" />,
+    backing_vocals: <Mic className="w-4 h-4 text-pink-400" />,
     keys: <Guitar className="w-4 h-4 text-purple-400" />,
     general: <UserCheck className="w-4 h-4 text-zinc-400" />
   };
@@ -240,9 +243,9 @@ export const UserManagement: React.FC<UserManagementProps> = ({ currentAdminId }
       </div>
 
       {/* Lista de Usuários */}
-      <div className="space-y-2.5">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
         {filteredUsers.length === 0 ? (
-          <div className="py-12 text-center text-zinc-500 font-mono text-sm border border-dashed border-zinc-800 rounded-xl">
+          <div className="col-span-full py-12 text-center text-zinc-500 font-mono text-sm border border-dashed border-zinc-800 rounded-xl">
             Nenhum integrante encontrado com este filtro.
           </div>
         ) : (
@@ -303,7 +306,10 @@ export const UserManagement: React.FC<UserManagementProps> = ({ currentAdminId }
                     </div>
 
                     <div className="text-xs text-zinc-400 font-mono mt-0.5 truncate">
-                      {user.email} • Instrumento: <strong className="text-red-400 uppercase">{user.instrument}</strong>
+                      {user.email} •{' '}
+                      <strong className="text-red-400">
+                        {formatMemberInstruments(user.instrument, user.secondary_instrument)}
+                      </strong>
                     </div>
                   </div>
                 </div>

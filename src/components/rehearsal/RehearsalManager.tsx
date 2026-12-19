@@ -62,12 +62,16 @@ const getInstrumentIcon = (instrument: InstrumentType) => {
       return <Guitar className="w-3.5 h-3.5 text-red-500 flex-shrink-0" />;
     case 'guitar_2':
       return <Guitar className="w-3.5 h-3.5 text-amber-500 flex-shrink-0" />;
+    case 'acoustic_guitar':
+      return <Guitar className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />;
     case 'bass':
       return <Guitar className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />;
     case 'drums':
       return <Drum className="w-3.5 h-3.5 text-rose-400 flex-shrink-0" />;
     case 'vocals':
       return <Mic className="w-3.5 h-3.5 text-red-400 flex-shrink-0" />;
+    case 'backing_vocals':
+      return <Mic className="w-3.5 h-3.5 text-pink-400 flex-shrink-0" />;
     case 'keys':
       return <Guitar className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />;
     default:
@@ -302,7 +306,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
       ) : (
         <>
           {/* Seletor de Sessões */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3">
             {rehearsals.map((r) => {
               const isSelected = r.id === selectedRehearsalId;
               return (
@@ -647,7 +651,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                             </span>
                           </div>
 
-                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-2.5">
                             {readiness.rows.map((row) => {
                               const isMe = currentProfile?.id === row.userId;
                               return (

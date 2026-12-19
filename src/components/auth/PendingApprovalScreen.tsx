@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Clock, ShieldX, RefreshCw, LogOut } from 'lucide-react';
+import { BrandLogo } from '../common/BrandLogo';
 import type { MemberProfile } from '../../types';
 
 interface PendingApprovalScreenProps {
@@ -101,9 +102,8 @@ export const PendingApprovalScreen: React.FC<PendingApprovalScreenProps> = ({
         </div>
 
         <div className="flex items-center justify-center gap-2 text-[11px] text-zinc-500 font-mono">
-          <img
-            src="/icon-d-dark.png"
-            alt="Delta Brothers"
+          <BrandLogo
+            variant="icon"
             className="h-5 w-auto object-contain"
           />
           <span>Delta Brothers - Modo Palco</span>

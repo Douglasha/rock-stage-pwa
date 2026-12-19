@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS profiles (
     band_id TEXT REFERENCES bands(id) ON DELETE SET NULL,
     name VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
-    instrument VARCHAR(50) DEFAULT 'guitar_1', -- 'guitar_1', 'guitar_2', 'bass', 'drums', 'keys', 'vocals', 'general'
+    instrument VARCHAR(50) DEFAULT 'guitar_1', -- 'guitar_1', 'guitar_2', 'acoustic_guitar', 'bass', 'drums', 'keys', 'vocals', 'backing_vocals', 'general'
+    secondary_instrument VARCHAR(50) DEFAULT NULL,
     role VARCHAR(20) DEFAULT 'member' CHECK (role IN ('admin', 'member')),
     status VARCHAR(20) DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'blocked')),
     approved_by UUID REFERENCES auth.users(id) ON DELETE SET NULL,

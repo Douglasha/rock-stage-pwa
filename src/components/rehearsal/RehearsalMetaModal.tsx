@@ -227,7 +227,8 @@ export const RehearsalMetaModal: React.FC<RehearsalMetaModalProps> = ({
                     key={m.id}
                     className="text-[10px] px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-zinc-400"
                   >
-                    {m.name} ({INSTRUMENT_LABELS[m.instrument]})
+                    {m.name} ({INSTRUMENT_LABELS[m.instrument]}
+                    {m.secondary_instrument ? ` + ${INSTRUMENT_LABELS[m.secondary_instrument]}` : ''})
                   </span>
                 ))}
               </div>

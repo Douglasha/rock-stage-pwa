@@ -21,6 +21,17 @@ html, body, #root {
   user-select: none;
 }
 
+/* Troca instantânea do logotipo conforme o tema */
+.brand-logo-light {
+  display: none;
+}
+html.light .brand-logo-dark {
+  display: none;
+}
+html.light .brand-logo-light {
+  display: block;
+}
+
 /* Custom scrollbar visível e estilizada para ambiente escuro */
 ::-webkit-scrollbar {
   width: 8px;
@@ -38,4 +49,233 @@ html, body, #root {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #dc2626;
+}
+
+/* ==========================================================================
+   TEMA CLARO (OPÇÃO NAS PREFERÊNCIAS DO INTEGRANTE)
+   Mantém alto contraste tanto no Gerenciador quanto no Modo Palco (letras)
+   ========================================================================== */
+html.light {
+  color-scheme: light;
+  background-color: #f4f4f5;
+}
+
+html.light,
+html.light body,
+html.light #root {
+  background-color: #f4f4f5 !important;
+  color: #09090b !important;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f4f4f5;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
+}
+
+/* Superfícies principais */
+html.light .bg-black {
+  background-color: #f4f4f5 !important;
+}
+
+html.light .stage-lyrics-surface {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-black\/95 {
+  background-color: rgba(244, 244, 245, 0.96) !important;
+}
+
+html.light .bg-black\/80,
+html.light .bg-black\/85 {
+  background-color: rgba(9, 9, 11, 0.45) !important;
+}
+
+html.light .bg-black\/60,
+html.light .bg-black\/50,
+html.light .bg-black\/40 {
+  background-color: #f4f4f5 !important;
+}
+
+html.light .bg-zinc-950,
+html.light .bg-zinc-950\/70 {
+  background-color: #ffffff !important;
+}
+
+html.light .bg-zinc-900,
+html.light .bg-zinc-900\/90,
+html.light .bg-zinc-900\/80,
+html.light .bg-zinc-900\/70,
+html.light .bg-zinc-900\/60,
+html.light .bg-zinc-900\/50,
+html.light .bg-zinc-900\/40,
+html.light .bg-zinc-900\/30 {
+  background-color: #f4f4f5 !important;
+}
+
+html.light .bg-zinc-800,
+html.light .bg-zinc-800\/80,
+html.light .hover\:bg-zinc-800:hover,
+html.light .hover\:bg-zinc-800\/90:hover {
+  background-color: #e4e4e7 !important;
+}
+
+html.light .hover\:bg-zinc-900:hover {
+  background-color: #f4f4f5 !important;
+}
+
+html.light .hover\:bg-zinc-700:hover {
+  background-color: #d4d4d8 !important;
+}
+
+/* Bordas */
+html.light .border-zinc-900,
+html.light .border-zinc-800,
+html.light .border-zinc-800\/90,
+html.light .border-zinc-800\/80,
+html.light .border-zinc-800\/60 {
+  border-color: #e4e4e7 !important;
+}
+
+html.light .border-zinc-700,
+html.light .border-zinc-700\/80,
+html.light .hover\:border-zinc-700:hover {
+  border-color: #d4d4d8 !important;
+}
+
+/* Tipografia */
+html.light .text-white,
+html.light .text-zinc-100,
+html.light .text-zinc-200 {
+  color: #09090b !important;
+}
+
+html.light .text-zinc-300 {
+  color: #27272a !important;
+}
+
+html.light .text-zinc-400 {
+  color: #52525b !important;
+}
+
+html.light .text-zinc-500 {
+  color: #71717a !important;
+}
+
+html.light .hover\:text-white:hover {
+  color: #09090b !important;
+}
+
+/* Badges e cores de destaque adaptadas para alto contraste sobre claro */
+html.light .text-cyan-400,
+html.light .text-cyan-300 {
+  color: #0e7490 !important;
+}
+
+html.light .bg-cyan-950 {
+  background-color: #ecfeff !important;
+  border-color: #67e8f9 !important;
+}
+
+html.light .text-emerald-400,
+html.light .text-emerald-300,
+html.light .text-emerald-200 {
+  color: #047857 !important;
+}
+
+html.light .bg-emerald-950,
+html.light .bg-emerald-950\/90,
+html.light .bg-emerald-950\/80,
+html.light .bg-emerald-950\/70 {
+  background-color: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+}
+
+html.light .hover\:bg-emerald-900:hover {
+  background-color: #d1fae5 !important;
+}
+
+html.light .text-amber-400,
+html.light .text-amber-300,
+html.light .text-amber-200 {
+  color: #b45309 !important;
+}
+
+html.light .bg-amber-950 {
+  background-color: #fffbeb !important;
+  border-color: #fcd34d !important;
+}
+
+html.light .text-red-400,
+html.light .text-red-300,
+html.light .text-red-200 {
+  color: #dc2626 !important;
+}
+
+html.light .bg-red-950,
+html.light .bg-red-950\/80,
+html.light .bg-red-950\/60,
+html.light .bg-red-950\/20 {
+  background-color: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+}
+
+/* Preserva texto branco em botões e selos sólidos coloridos */
+html.light .bg-red-600,
+html.light .bg-red-600 *,
+html.light .bg-red-500,
+html.light .bg-red-500 *,
+html.light .from-red-600,
+html.light .from-red-600 *,
+html.light .bg-zinc-700,
+html.light .bg-zinc-700 * {
+  color: #ffffff !important;
+}
+
+html.light .bg-red-600 {
+  background-color: #dc2626 !important;
+}
+
+html.light .bg-red-600:hover,
+html.light .hover\:bg-red-500:hover {
+  background-color: #ef4444 !important;
+}
+
+html.light .bg-emerald-500,
+html.light .bg-amber-400,
+html.light .bg-cyan-500 {
+  color: #09090b !important;
+}
+
+/* Inputs e selects no tema claro */
+html.light input,
+html.light select,
+html.light textarea {
+  color: #09090b !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: #a1a1aa !important;
+}
+
+/* Preview cards dentro da aba Preferências mantêm suas cores reais */
+html.light .theme-preview-oled {
+  background-color: #000000 !important;
+  border-color: #27272a !important;
+}
+html.light .theme-preview-oled .preview-surface {
+  background-color: #18181b !important;
+}
+html.light .theme-preview-oled .preview-text {
+  color: #ffffff !important;
+}
+html.light .theme-preview-oled .preview-muted {
+  color: #a1a1aa !important;
 }

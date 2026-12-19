@@ -132,7 +132,7 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
       </div>
 
       {/* Grid de Repertórios */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
         {setlists.map((s) => (
           <div
             key={s.id}

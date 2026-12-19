@@ -64,11 +64,15 @@ export interface ActiveStageSong {
 export type InstrumentType =
   | 'guitar_1'
   | 'guitar_2'
+  | 'acoustic_guitar'
   | 'bass'
   | 'drums'
   | 'keys'
   | 'vocals'
+  | 'backing_vocals'
   | 'general';
+
+export type AppTheme = 'oled' | 'light';
 
 export type UserStatus = 'pending' | 'approved' | 'blocked';
 export type UserRole = 'admin' | 'member';
@@ -80,6 +84,7 @@ export interface MemberProfile {
   email: string;
   password?: string;
   instrument: InstrumentType;
+  secondary_instrument?: InstrumentType | null;
   role: UserRole;
   status: UserStatus;
   approved_by?: string | null;
