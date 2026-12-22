@@ -16,18 +16,34 @@ jobs:
           SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+          CLEAN_URL=$(printf '%s' "$SUPABASE_URL" | tr -d '\r\n' | xargs)
+          CLEAN_KEY=$(printf '%s' "$SUPABASE_ANON_KEY" | tr -d '\r\n' | xargs)
+
+          if [ -z "$CLEAN_URL" ] || [ -z "$CLEAN_KEY" ]; then
             echo "Erro: configure os secrets VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no repositorio do GitHub."
             exit 1
           fi
 
-          CLEAN_URL="${SUPABASE_URL%/}"
+          case "$CLEAN_URL" in
+            http://*|https://*) ;;
+            *) CLEAN_URL="https://${CLEAN_URL}" ;;
+          esac
+
+          CLEAN_URL="${CLEAN_URL%/}"
           CLEAN_URL="${CLEAN_URL%/rest/v1}"
 
-          HTTP_CODE=$(curl -sS -o /tmp/supabase_ping.json -w "%{http_code}" \
-            "${CLEAN_URL}/rest/v1/bands?select=id&limit=1" \
-            -H "apikey: ${SUPABASE_ANON_KEY}" \
-            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}")
+          # Chaves JWT antigas (eyJ...) aceitam apikey + Authorization Bearer;
+          # Chaves novas (sb_publishable_...) devem usar apenas o header apikey.
+          if [[ "$CLEAN_KEY" == eyJ*.*.* ]]; then
+            HTTP_CODE=$(curl -sS -o /tmp/supabase_ping.json -w "%{http_code}" \
+              "${CLEAN_URL}/rest/v1/bands?select=id&limit=1" \
+              -H "apikey: ${CLEAN_KEY}" \
+              -H "Authorization: Bearer ${CLEAN_KEY}")
+          else
+            HTTP_CODE=$(curl -sS -o /tmp/supabase_ping.json -w "%{http_code}" \
+              "${CLEAN_URL}/rest/v1/bands?select=id&limit=1" \
+              -H "apikey: ${CLEAN_KEY}")
+          fi
 
           echo "HTTP Status: $HTTP_CODE"
           cat /tmp/supabase_ping.json
