@@ -12,9 +12,20 @@ export interface ReleaseNote {
   highlights: ChangelogItem[];
 }
 
-export const APP_VERSION = '1.5.0';
+export const APP_VERSION = '1.5.1';
 
 export const CHANGELOG: ReleaseNote[] = [
+  {
+    version: '1.5.1',
+    date: '21/12/2026',
+    title: 'Manutenção Automática do Banco (Supabase Keep-Alive)',
+    highlights: [
+      {
+        category: 'fix',
+        text: 'Adicionada rotina automática no GitHub Actions a cada 4 dias para manter o banco Supabase ativo e evitar pausa por inatividade entre ensaios.'
+      }
+    ]
+  },
   {
     version: '1.5.0',
     date: '18/12/2026',
