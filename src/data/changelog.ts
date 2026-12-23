@@ -12,9 +12,24 @@ export interface ReleaseNote {
   highlights: ChangelogItem[];
 }
 
-export const APP_VERSION = '1.6.0';
+export const APP_VERSION = '1.7.0';
 
 export const CHANGELOG: ReleaseNote[] = [
+  {
+    version: '1.7.0',
+    date: '22/12/2026',
+    title: 'Exportação de Repertórios em PDF (Palco e Ficha Técnica)',
+    highlights: [
+      {
+        category: 'feature',
+        text: 'Exportação de qualquer repertório em PDF (funciona até offline!) com o logotipo oficial da Delta Brothers no cabeçalho.'
+      },
+      {
+        category: 'feature',
+        text: 'Dois formatos prontos: Folha de Palco (fonte grande por blocos para imprimir e colar no chão) e Ficha Técnica Completa (tabela com bloco, artista, tom, BPM, duração, notas e resumo por bloco para enviar no WhatsApp ou ao técnico de som).'
+      }
+    ]
+  },
   {
     version: '1.6.0',
     date: '22/12/2026',

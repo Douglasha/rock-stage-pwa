@@ -4,6 +4,10 @@ import {
   Play,
   Edit2,
   Copy,
+  FileDown,
+  FileText,
+  Printer,
+  X,
   Trash2,
   Calendar,
   MapPin,
@@ -21,6 +25,7 @@ import {
   uploadAllLocalDataToSupabase
 } from '../../db/database';
 import { SetlistEditorModal } from './SetlistEditorModal';
+import { exportSetlistToPdf, type SetlistPdfMode } from '../../lib/setlistPdf';
 import type { Setlist } from '../../types';
 
 interface SetlistManagerProps {
@@ -37,6 +42,8 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [selectedSetlist, setSelectedSetlist] = useState<Setlist | null>(null);
   const [duplicateSource, setDuplicateSource] = useState<Setlist | null>(null);
+  const [pdfTarget, setPdfTarget] = useState<SetlistWithStats | null>(null);
+  const [exportingPdfMode, setExportingPdfMode] = useState<SetlistPdfMode | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
 
   const loadSetlists = async () => {
@@ -104,6 +111,25 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
     if (window.confirm(`Tem certeza que deseja excluir o repertório "${title}"?`)) {
       await deleteSetlist(id);
       await loadSetlists();
+    }
+  };
+
+  const handleExportPdf = async (mode: SetlistPdfMode) => {
+    if (!pdfTarget) return;
+    setExportingPdfMode(mode);
+    try {
+      const fullSongs = await getSetlistFullData(pdfTarget.id);
+      if (fullSongs.length === 0) {
+        alert('Este repertório ainda não possui músicas para exportar em PDF.');
+        return;
+      }
+      await exportSetlistToPdf(pdfTarget, fullSongs, mode);
+      setPdfTarget(null);
+    } catch (err) {
+      console.error('Erro ao gerar PDF do repertório:', err);
+      alert('Não foi possível gerar o PDF. Tente novamente.');
+    } finally {
+      setExportingPdfMode(null);
     }
   };
 
@@ -214,6 +240,13 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
                   <Copy className="w-4 h-4" />
                 </button>
                 <button
+                  onClick={() => setPdfTarget(s)}
+                  className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-red-400 transition"
+                  title="Exportar repertório em PDF"
+                >
+                  <FileDown className="w-4 h-4" />
+                </button>
+                <button
                   onClick={() => handleDelete(s.id, s.title)}
                   className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-500 hover:text-red-400 transition"
                   title="Excluir repertório"
@@ -237,6 +270,82 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
           </div>
         ))}
       </div>
+
+      {/* Modal de Exportação em PDF */}
+      {pdfTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
+            onClick={() => !exportingPdfMode && setPdfTarget(null)}
+          />
+
+          <div className="relative w-full max-w-md bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl z-10 overflow-hidden text-white">
+            <div className="flex items-center justify-between p-4 border-b border-zinc-800 bg-zinc-900/50">
+              <div className="min-w-0">
+                <h3 className="font-black text-sm uppercase tracking-wide flex items-center gap-2">
+                  <FileDown className="w-4 h-4 text-red-500 flex-shrink-0" />
+                  <span>Exportar Repertório em PDF</span>
+                </h3>
+                <p className="text-xs text-zinc-400 truncate mt-0.5">
+                  {pdfTarget.title} • {pdfTarget.songCount} músicas
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={Boolean(exportingPdfMode)}
+                onClick={() => setPdfTarget(null)}
+                className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-zinc-800 transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-4 space-y-3">
+              <p className="text-xs text-zinc-400">
+                Escolha o formato do PDF (gerado na hora, já com o logotipo da banda):
+              </p>
+
+              <button
+                type="button"
+                disabled={Boolean(exportingPdfMode)}
+                onClick={() => handleExportPdf('stage')}
+                className="w-full p-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-red-500/70 text-left transition flex items-start gap-3 active:scale-[0.99] disabled:opacity-50"
+              >
+                <div className="p-2.5 rounded-lg bg-red-600 text-white flex-shrink-0">
+                  <Printer className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-black text-sm text-white uppercase">
+                    {exportingPdfMode === 'stage' ? 'Gerando Folha de Palco...' : 'Folha de Palco (Chão / Impressão)'}
+                  </div>
+                  <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                    Fonte grande em alto contraste, dividido por blocos (Set 1, Set 2, Bis) com número, título em destaque, tom e notas de transição.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                disabled={Boolean(exportingPdfMode)}
+                onClick={() => handleExportPdf('complete')}
+                className="w-full p-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 hover:border-red-500/70 text-left transition flex items-start gap-3 active:scale-[0.99] disabled:opacity-50"
+              >
+                <div className="p-2.5 rounded-lg bg-zinc-800 border border-zinc-700 text-red-500 flex-shrink-0">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="font-black text-sm text-white uppercase">
+                    {exportingPdfMode === 'complete' ? 'Gerando Ficha Técnica...' : 'Ficha Técnica Completa (Som / WhatsApp)'}
+                  </div>
+                  <p className="text-xs text-zinc-400 mt-0.5 leading-relaxed">
+                    Tabela detalhada com Bloco, Música, Artista, Tom, BPM, Duração, Notas de transição e resumo de tempo por bloco.
+                  </p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Modal de Edição */}
       <SetlistEditorModal
