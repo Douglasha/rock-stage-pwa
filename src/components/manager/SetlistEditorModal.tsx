@@ -41,6 +41,7 @@ interface SetlistEditorModalProps {
   isOpen: boolean;
   onClose: () => void;
   setlistToEdit?: Setlist | null;
+  setlistToDuplicate?: Setlist | null;
   onSaved: () => void;
 }
 
@@ -192,6 +193,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
   isOpen,
   onClose,
   setlistToEdit,
+  setlistToDuplicate,
   onSaved
 }) => {
   const [title, setTitle] = useState('');
@@ -238,6 +240,23 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
             specific_note: fi.item.specific_note || ''
           }))
         );
+      } else if (setlistToDuplicate) {
+        setTitle(`${setlistToDuplicate.title} (Cópia)`);
+        setVenue(setlistToDuplicate.venue || '');
+        setEventDate(new Date().toISOString().split('T')[0]);
+
+        const fullItems = await getSetlistFullData(setlistToDuplicate.id);
+        setItems(
+          fullItems.map((fi, idx) => ({
+            uid: createDraftUid(),
+            song_id: fi.song.id,
+            song: fi.song,
+            position: idx + 1,
+            set_block: fi.item.set_block || 'Set 1',
+            override_key: fi.item.override_key || '',
+            specific_note: fi.item.specific_note || ''
+          }))
+        );
       } else {
         setTitle('Novo Show');
         setVenue('');
@@ -249,7 +268,7 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
     if (isOpen) {
       loadAll();
     }
-  }, [isOpen, setlistToEdit]);
+  }, [isOpen, setlistToEdit, setlistToDuplicate]);
 
   if (!isOpen) return null;
 
@@ -374,7 +393,11 @@ export const SetlistEditorModal: React.FC<SetlistEditorModalProps> = ({
           <div className="flex items-center gap-2">
             <ListMusic className="w-5 h-5 text-red-500" />
             <h2 className="text-lg font-black uppercase tracking-wide">
-              {setlistToEdit ? 'Editar Repertório / Ordem do Show' : 'Novo Repertório para o Show'}
+              {setlistToEdit
+                ? 'Editar Repertório / Ordem do Show'
+                : setlistToDuplicate
+                ? 'Copiar Repertório para Novo Show'
+                : 'Novo Repertório para o Show'}
             </h2>
           </div>
           <button

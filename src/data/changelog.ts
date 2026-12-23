@@ -12,9 +12,20 @@ export interface ReleaseNote {
   highlights: ChangelogItem[];
 }
 
-export const APP_VERSION = '1.5.1';
+export const APP_VERSION = '1.6.0';
 
 export const CHANGELOG: ReleaseNote[] = [
+  {
+    version: '1.6.0',
+    date: '22/12/2026',
+    title: 'Duplicar Repertórios e Sessões de Ensaio',
+    highlights: [
+      {
+        category: 'feature',
+        text: 'Novo botão Copiar/Duplicar nos cards de Repertórios (Setlists) e de Sessões de Ensaio — abre o editor já preenchido com todas as músicas na mesma ordem, blocos, tons específicos e notas para agilizar novos shows.'
+      }
+    ]
+  },
   {
     version: '1.5.1',
     date: '21/12/2026',

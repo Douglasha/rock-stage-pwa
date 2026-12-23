@@ -40,6 +40,7 @@ interface RehearsalEditorModalProps {
   isOpen: boolean;
   onClose: () => void;
   rehearsalToEdit?: Rehearsal | null;
+  rehearsalToDuplicate?: Rehearsal | null;
   onSaved: (savedRehearsalId: string) => void;
 }
 
@@ -153,6 +154,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
   isOpen,
   onClose,
   rehearsalToEdit,
+  rehearsalToDuplicate,
   onSaved
 }) => {
   const [title, setTitle] = useState('');
@@ -199,6 +201,22 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
             focus_note: fi.item.focus_note || ''
           }))
         );
+      } else if (rehearsalToDuplicate) {
+        setTitle(`${rehearsalToDuplicate.title} (Cópia)`);
+        setLocation(rehearsalToDuplicate.location || '');
+        setRehearsalDate(new Date().toISOString().split('T')[0]);
+        setNotes(rehearsalToDuplicate.notes || '');
+
+        const fullItems = await getRehearsalFullData(rehearsalToDuplicate.id);
+        setItems(
+          fullItems.map((fi, idx) => ({
+            uid: createDraftUid(),
+            song_id: fi.song.id,
+            song: fi.song,
+            position: idx + 1,
+            focus_note: fi.item.focus_note || ''
+          }))
+        );
       } else {
         setTitle('Próximo Ensaio');
         setLocation('');
@@ -211,7 +229,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
     if (isOpen) {
       loadAll();
     }
-  }, [isOpen, rehearsalToEdit]);
+  }, [isOpen, rehearsalToEdit, rehearsalToDuplicate]);
 
   if (!isOpen) return null;
 
@@ -294,7 +312,7 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
         location: location.trim(),
         rehearsal_date: rehearsalDate || null,
         notes: notes.trim(),
-        is_active: true
+        is_active: !rehearsalToDuplicate
       });
     }
 
@@ -321,7 +339,11 @@ export const RehearsalEditorModal: React.FC<RehearsalEditorModalProps> = ({
           <div className="flex items-center gap-2">
             <Headphones className="w-5 h-5 text-red-500" />
             <h2 className="text-lg font-black uppercase tracking-wide">
-              {rehearsalToEdit ? 'Editar Pauta de Ensaio' : 'Nova Sessão de Ensaio'}
+              {rehearsalToEdit
+                ? 'Editar Pauta de Ensaio'
+                : rehearsalToDuplicate
+                ? 'Copiar Pauta de Ensaio'
+                : 'Nova Sessão de Ensaio'}
             </h2>
           </div>
           <button

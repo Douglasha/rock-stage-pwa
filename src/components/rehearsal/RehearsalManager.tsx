@@ -5,6 +5,7 @@ import {
   Calendar,
   MapPin,
   Edit2,
+  Copy,
   Trash2,
   RefreshCw,
   Youtube,
@@ -100,6 +101,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
   // Modais
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [rehearsalToEdit, setRehearsalToEdit] = useState<Rehearsal | null>(null);
+  const [rehearsalToDuplicate, setRehearsalToDuplicate] = useState<Rehearsal | null>(null);
   const [metaModalSong, setMetaModalSong] = useState<RehearsalSongFull | null>(null);
   const [studyModalSong, setStudyModalSong] = useState<RehearsalSongFull | null>(null);
 
@@ -258,6 +260,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
           <button
             onClick={() => {
               setRehearsalToEdit(null);
+              setRehearsalToDuplicate(null);
               setIsEditorOpen(true);
             }}
             className="flex items-center gap-1.5 px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-black uppercase tracking-wider text-xs rounded-lg shadow-lg shadow-red-600/20 active:scale-95 transition"
@@ -295,6 +298,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
           <button
             onClick={() => {
               setRehearsalToEdit(null);
+              setRehearsalToDuplicate(null);
               setIsEditorOpen(true);
             }}
             className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white font-black uppercase text-xs rounded-lg shadow-lg shadow-red-600/20 active:scale-95 transition"
@@ -369,6 +373,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                       <button
                         type="button"
                         onClick={() => {
+                          setRehearsalToDuplicate(null);
                           setRehearsalToEdit(r);
                           setIsEditorOpen(true);
                         }}
@@ -376,6 +381,18 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                         title="Editar pauta e músicas"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setRehearsalToEdit(null);
+                          setRehearsalToDuplicate(r);
+                          setIsEditorOpen(true);
+                        }}
+                        className="p-1.5 rounded bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-red-400 transition"
+                        title="Copiar / duplicar ensaio"
+                      >
+                        <Copy className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
@@ -449,6 +466,7 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
                   <button
                     type="button"
                     onClick={() => {
+                      setRehearsalToDuplicate(null);
                       setRehearsalToEdit(selectedRehearsal);
                       setIsEditorOpen(true);
                     }}
@@ -837,8 +855,13 @@ export const RehearsalManager: React.FC<RehearsalManagerProps> = ({
       {/* Modal Criar / Editar Sessão de Ensaio */}
       <RehearsalEditorModal
         isOpen={isEditorOpen}
-        onClose={() => setIsEditorOpen(false)}
+        onClose={() => {
+          setIsEditorOpen(false);
+          setRehearsalToEdit(null);
+          setRehearsalToDuplicate(null);
+        }}
         rehearsalToEdit={rehearsalToEdit}
+        rehearsalToDuplicate={rehearsalToDuplicate}
         onSaved={(savedId) => loadAll(savedId)}
       />
 

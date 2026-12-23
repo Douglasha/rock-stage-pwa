@@ -3,6 +3,7 @@ import {
   Plus,
   Play,
   Edit2,
+  Copy,
   Trash2,
   Calendar,
   MapPin,
@@ -35,6 +36,7 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
   const [setlists, setSetlists] = useState<SetlistWithStats[]>([]);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [selectedSetlist, setSelectedSetlist] = useState<Setlist | null>(null);
+  const [duplicateSource, setDuplicateSource] = useState<Setlist | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
 
   const loadSetlists = async () => {
@@ -81,12 +83,20 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
   };
 
   const handleEdit = (setlist: Setlist) => {
+    setDuplicateSource(null);
     setSelectedSetlist(setlist);
+    setIsEditorOpen(true);
+  };
+
+  const handleDuplicate = (setlist: Setlist) => {
+    setSelectedSetlist(null);
+    setDuplicateSource(setlist);
     setIsEditorOpen(true);
   };
 
   const handleCreate = () => {
     setSelectedSetlist(null);
+    setDuplicateSource(null);
     setIsEditorOpen(true);
   };
 
@@ -197,6 +207,13 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
                   <Edit2 className="w-4 h-4" />
                 </button>
                 <button
+                  onClick={() => handleDuplicate(s)}
+                  className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-red-400 transition"
+                  title="Copiar / duplicar repertório"
+                >
+                  <Copy className="w-4 h-4" />
+                </button>
+                <button
                   onClick={() => handleDelete(s.id, s.title)}
                   className="p-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-500 hover:text-red-400 transition"
                   title="Excluir repertório"
@@ -224,8 +241,13 @@ export const SetlistManager: React.FC<SetlistManagerProps> = ({ onEnterStage }) 
       {/* Modal de Edição */}
       <SetlistEditorModal
         isOpen={isEditorOpen}
-        onClose={() => setIsEditorOpen(false)}
+        onClose={() => {
+          setIsEditorOpen(false);
+          setSelectedSetlist(null);
+          setDuplicateSource(null);
+        }}
         setlistToEdit={selectedSetlist}
+        setlistToDuplicate={duplicateSource}
         onSaved={loadSetlists}
       />
     </div>
